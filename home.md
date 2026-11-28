@@ -1,25 +1,59 @@
-*Student Introduction*
+# Welcome, Students! 👋
 
-Welcome everyone! Today, you’ll explore our online courses and choose any course that interests you.
+Today you’ll explore our online courses and pick any topic you like. Learn at your own pace, try things out, and have fun!
 
-We’ll first show you how the platform works and how to use *AI Chat* whenever you have a question. After that, you can explore and learn on your own.
+> **Explore → Learn → Ask AI → Ask Us**
+> Use **AI Chat** whenever you have a question. If AI doesn’t help, simply **raise your hand** and our team will come help you.
 
-If AI doesn’t answer your question, simply *raise your hand* and our team will come and help you.
+---
 
-*Explore → Learn → Ask AI → Ask Us*
+## 📧 Student Email & Inbox
 
-- https://www.tinkercad.com/learn/circuits/collection/arduino
-- https://www.tinkercad.com/joinclass/YVJXNTZTZ (roll1, roll2)
-- https://arcade.makecode.com/tutorials/chase-the-pizza
-- https://makecode.microbit.org/
-- https://createai.microbit.org
-- https://www.w3schools.com
-- https://pictoblox.ai/
+Every student gets a school email ID. Use it to log in to the learning websites below and **save your work**.
 
-AI chat
-- https://chatgpt.com
-- https://copilot.microsoft.com
-- https://gemini.google.com
+- **Your Email Format:** `admissionnumber@hostel.pragathividyaniketan.com`
+- **Example:** `1234@hostel.pragathividyaniketan.com`
+- **Open Student Inbox:** [https://inbox.technikh.com/](https://inbox.technikh.com/)
 
-Tools
-- https://pythonstudio.technikh.com/
+> 💡 **What is Student Inbox? (Like Gmail)**
+> When you sign up or log in on a learning website using your student email, the website sends an **OTP** or **login link** to your email. Open **Student Inbox** to see those emails.
+
+### How to Open Your Inbox
+
+1. Go to **[inbox.technikh.com](https://inbox.technikh.com/)**
+2. Enter the **OTP** given by your **school authorities**
+3. Enter your **Admission Number** and **Password**
+4. Click **Enter** to see your emails
+
+---
+
+## 🚀 Learning Websites & Courses
+
+| Learning Website | What It’s For |
+| --- | --- |
+| **[Tinkercad Circuits](https://www.tinkercad.com/learn/circuits/collection/arduino)** | Learn Arduino & electronics |
+| **[Tinkercad Join Class](https://www.tinkercad.com/joinclass/YVJXNTZTZ)** | Join your classroom *(roll1, roll2)* |
+| **[MakeCode Arcade](https://arcade.makecode.com/tutorials/chase-the-pizza)** | Build the *Chase the Pizza* game |
+| **[MakeCode micro:bit](https://makecode.microbit.org/)** | Code with blocks & simulator |
+| **[micro:bit CreateAI](https://createai.microbit.org)** | Train simple AI models |
+| **[W3Schools](https://www.w3schools.com)** | Learn web & coding basics |
+| **[PictoBlox](https://pictoblox.ai/)** | AI, coding & robotics |
+
+---
+
+## 🤖 AI Chat (Ask Questions Anytime)
+
+- **[ChatGPT](https://chatgpt.com)** — Ask coding, math, or science questions
+- **[Microsoft Copilot](https://copilot.microsoft.com)** — Get simple explanations & examples
+- **[Google Gemini](https://gemini.google.com)** — Explore ideas & fix code errors
+
+---
+
+## 🛠️ Tools
+
+- **[Student Inbox](https://inbox.technikh.com/)** — Check your OTPs & login links
+- **[Python Studio](https://pythonstudio.technikh.com/)** — Write and run Python code online
+
+---
+
+🔒 **Before you leave:** Please **log out** of all websites you logged in to today so other students can log in to their accounts.
