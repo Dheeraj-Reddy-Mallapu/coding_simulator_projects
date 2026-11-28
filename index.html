@@ -107,11 +107,46 @@
       margin-bottom: 20px;
     }
 
+    #viewer {
+      line-height: 1.65;
+    }
+
     #viewer h1,
     #viewer h2,
     #viewer h3 { line-height: 1.25; }
 
     #viewer h1 { margin-top: 0; }
+
+    #viewer p,
+    #viewer ul,
+    #viewer ol {
+      margin-top: 0.5em;
+      margin-bottom: 0.9em;
+    }
+
+    #viewer li + li {
+      margin-top: 0.4em;
+    }
+
+    #viewer a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(31, 143, 95, 0.35);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    #viewer a:hover {
+      background: var(--accent-soft);
+      border-bottom-color: var(--accent);
+      border-radius: 3px;
+    }
+
+    #viewer hr {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 24px 0;
+    }
 
     #viewer pre {
       background: var(--code);
@@ -129,22 +164,27 @@
     #viewer table {
       border-collapse: collapse;
       width: 100%;
-      display: block;
       overflow-x: auto;
+    }
+
+    #viewer th {
+      background: #f7fbf8;
+      font-weight: 600;
     }
 
     #viewer th,
     #viewer td {
       border: 1px solid var(--line);
-      padding: 8px;
+      padding: 10px 12px;
       text-align: left;
     }
 
     #viewer blockquote {
       margin-left: 0;
       border-left: 4px solid #b8dcc7;
-      padding: 8px 12px;
+      padding: 10px 14px;
       background: #f7fbf8;
+      border-radius: 0 8px 8px 0;
     }
 
     .empty {
@@ -248,6 +288,10 @@
           const markdown = await response.text();
           viewerEl.className = "";
           viewerEl.innerHTML = marked.parse(markdown);
+          viewerEl.querySelectorAll('a[href^="http"]').forEach((link) => {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+          });
         }
       } catch (error) {
         viewerEl.className = "empty";
