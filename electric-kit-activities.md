@@ -6,9 +6,9 @@ Explore electricity through hands-on activities. Open an activity to see its mat
 
 | Preview | Activity | What you will learn |
 | --- | --- | --- |
-| | **[Make an Electromagnet](?file=electric-kit-electromagnet.md)** | Turn an iron nail into a temporary magnet using a battery and a coil of wire. |
+| <a href="?file=electric-kit-electromagnet.md"><img src="images/electric-kit-electromagnet.jpeg" alt="Make an electromagnet infographic preview" width="140" loading="lazy" style="max-width: 100%; height: auto;"></a> | **[Make an Electromagnet](?file=electric-kit-electromagnet.md)** | Turn an iron nail into a temporary magnet using a battery and a coil of wire. |
 | <a href="?file=electric-kit-motor.md"><img src="images/electric-kit-motor.png" alt="Homemade electric motor infographic preview" width="140" loading="lazy" style="max-width: 100%; height: auto;"></a> | **[Make a Simple Electric Motor](?file=electric-kit-motor.md)** | Make a wire coil spin using a battery, magnets, and two conducting supports. |
-| | **[ESP32 LED & Buzzer](?file=esp32-led-buzzer.md)** | Connect an LED and a buzzer, then control light and sound with code. |
+| <a href="?file=esp32-led-buzzer.md"><img src="images/esp32-led-circuit.jpg" alt="ESP32 LED circuit diagram preview" width="140" loading="lazy" style="max-width: 100%; height: auto;"></a> | **[ESP32 LED & Buzzer](?file=esp32-led-buzzer.md)** | Connect an LED and a buzzer, then control light and sound with code. |
 
 ## Before You Start
 
