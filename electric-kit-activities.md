@@ -7,6 +7,7 @@ Explore electricity through hands-on activities. Open an activity to see its mat
 | Activity | What you will learn |
 | --- | --- |
 | **[Make an Electromagnet](?file=electric-kit-electromagnet.md)** | Turn an iron nail into a temporary magnet using a battery and a coil of wire. |
+| **[Make a Simple Electric Motor](?file=electric-kit-motor.md)** | Make a wire coil spin using a battery, magnets, and two conducting supports. |
 | **[ESP32 LED & Buzzer](?file=esp32-led-buzzer.md)** | Connect an LED and a buzzer, then control light and sound with code. |
 
 ## Before You Start
