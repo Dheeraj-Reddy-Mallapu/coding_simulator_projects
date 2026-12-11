@@ -4,12 +4,18 @@
 
 **Turn an iron nail into a magnet using a battery and wire!**
 
+## Watch the Video
+
+<iframe width="360" height="640" style="display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; height: auto; border: 0;" src="https://www.youtube.com/embed/CULDP5ZKEQo" title="Make an electromagnet with an iron nail and battery" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+[Watch on YouTube](https://youtube.com/shorts/CULDP5ZKEQo)
+
 ## Materials
 
 | Material | What it does |
 | --- | --- |
 | Iron nail | Forms the core of your electromagnet. |
-| Insulated copper wire | Makes a coil around the nail; leave enough length for 20–40 turns and two free ends. |
+| Enameled *(insulated)* copper wire | Makes a coil around the nail; leave enough length for 20–40 turns and two free ends. The thin enamel coating insulates the wire, even when it looks bare. |
 | One 1.5 V AA or D battery | Supplies the electric current. |
 | Steel paper clips or small iron pieces | Help you test the magnet. |
 | Tape and a battery holder, if available | Help keep connections in place. |
@@ -25,7 +31,7 @@
 
 ## Build and Test
 
-1. **Prepare the wire.** Leave a free end long enough to reach the battery. With teacher help, remove a small amount of insulation from each end so the copper can touch the battery contacts.
+1. **Prepare the wire.** Leave a free end long enough to reach the battery. With teacher help, use sandpaper to remove the enamel from only the two wire ends so the exposed copper can touch the battery contacts. Keep the enamel intact on the wire that forms the coil.
 2. **Wind the coil.** Wrap the insulated wire tightly around the nail **20–40 times**, winding in the same direction. Keep the turns close together and leave the nail tip exposed.
 3. **Leave two ends free.** Keep both wire ends long enough to reach the battery. Check that the insulation around the coil is intact.
 4. **Connect briefly.** Touch one stripped end to the battery's positive (+) terminal and the other to its negative (−) terminal, or use a battery holder. Ask your teacher to check the connections first.
