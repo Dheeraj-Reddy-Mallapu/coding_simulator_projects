@@ -76,8 +76,8 @@ Disconnect power before each change. Try moving the magnet slightly closer or fa
 2. What job does the enamel left on half of one axle end do?
 3. Where do you use electric motors in everyday life?
 
-## Reference Image
+## Activity Infographic
 
-![Simple motor with a wire coil supported above disc magnets and a horizontal AA battery.](images/electric-kit-motor.png)
+![Homemade electric motor infographic showing materials, coil and supports, assembly steps, how it works, and safety guidance.](images/electric-kit-motor.png)
 
-*Supplied reference image. Secure your setup on a base and disconnect the battery between short tests.*
+*Supplied activity infographic. Secure your setup on a base and disconnect the battery between short tests.*
