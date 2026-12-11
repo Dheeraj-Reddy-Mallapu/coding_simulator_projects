@@ -41,6 +41,14 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 
 ---
 
+## ⚡ Electric Kit Activities
+
+Build circuits and explore electricity with hands-on experiments.
+
+- **[Electric Kit Activities](?file=electric-kit-activities.md)** — Choose an activity, gather your materials, and follow the steps.
+
+---
+
 ## 🤖 AI Chat (Ask Questions Anytime)
 
 - **[ChatGPT](https://chatgpt.com)** — Ask coding, math, or science questions
