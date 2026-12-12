@@ -31,6 +31,7 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 
 | Learning Website | What It’s For |
 | --- | --- |
+| **[Class 6 Math: Factors & Multiples](https://edulabs.technikh.com/activities/6/mathematics/factors-and-multiples/sliding-grid-kit/index.html)** | Explore multiples, common multiples, LCM, factors, common factors, HCF, prime and composite numbers, co-prime numbers, and prime factorisation |
 | **[Tinkercad Circuits](https://www.tinkercad.com/learn/circuits/collection/arduino)** | Learn Arduino & electronics |
 | **[Tinkercad Join Class](https://www.tinkercad.com/joinclass/YVJXNTZTZ)** | Join your classroom *(roll1, roll2)* |
 | **[MakeCode Arcade](https://arcade.makecode.com/tutorials/chase-the-pizza)** | Build the *Chase the Pizza* game |
