@@ -50,6 +50,12 @@ Build circuits and explore electricity with hands-on experiments.
 
 ---
 
+## 🤖 Wizbot Activities
+
+- **[Wizbot: Draw, Code, Explore!](?file=wizbot-activities.md)** — Draw a rectangle and staircase, explore repeating patterns, and invent your own robot drawings.
+
+---
+
 ## 🤖 AI Chat (Ask Questions Anytime)
 
 - **[ChatGPT](https://chatgpt.com)** — Ask coding, math, or science questions
