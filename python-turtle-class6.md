@@ -46,8 +46,14 @@ Phone share links preserve the runtime choice. In a fullscreen phone preview, re
 | `pen.penup()` / `pen.pendown()` | Move without drawing / start drawing again. |
 | `pen.goto(x, y)` | Move to a position; the centre is `(0, 0)`, positive x is right, positive y is up. |
 | `pen.color("blue")` | Choose a colour. |
+| `pen.pensize(5)` | Set the line or border width to 5 pixels. |
+| `pen.pencolor("blue")` | Set the line or border colour to blue. |
+| `pen.fillcolor("red")` | Set the colour used to fill a shape to red. |
+| `pen.begin_fill()` | Start recording the outline of a shape to fill. |
+| `pen.end_fill()` | Finish the outline and fill the shape with the chosen fill colour. |
 | `pen.dot(8, "red")` | Draw a dot. |
 | `pen.write("0")` | Write a label at the pen position. |
+| `pen.write("Welcome", font=("Arial", 28, "bold italic"))` | Write text in Arial, size 28, with bold and italic styling. |
 | `pen.speed(0)` | Draw at the fastest turtle speed. |
 | `print(...)` | Show a calculation in text output. |
 
