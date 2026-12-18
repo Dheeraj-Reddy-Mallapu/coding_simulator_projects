@@ -14,6 +14,11 @@ Create a webpage from AI-generated HTML, save it to your school cloud, and share
 
 The school PIN is remembered on this device. You can use **Show** to check a masked field. You can also write code without signing in, but signing in and an internet connection are required for cloud saving.
 
+
+**Sign in with your school details**
+
+<img src="images/html-studio/step-01.png" alt="HTML Studio student sign-in dialog with School PIN, Admission number, and Registered phone number fields." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
 ## 2. Create a new file
 
 1. Use the **Simple editor** for a single HTML page. If you are in Advanced mode, click **Switch to Simple**.
@@ -21,6 +26,16 @@ The school PIN is remembered on this device. You can use **Show** to check a mas
 3. If the editor already contains code, a **Save before creating a new file** dialog opens. Enter a filename such as `previous-page.html` and click **Save & New** to keep that code locally and start a blank file. **Cancel** keeps the current file open.
 
 The Files **Save** button and **Saved files** list use this browser's local storage. Use **My cloud** for projects you want to reopen on another device.
+
+
+**Start a new HTML file**
+
+<img src="images/html-studio/step-02.png" alt="HTML Studio editor showing the New button in the Files toolbar." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
+
+**Keep your previous work when prompted**
+
+<img src="images/html-studio/step-03.png" alt="Save before creating a new file dialog with filename and Save and New button." loading="lazy" style="display: block; max-width: 100%; height: auto;">
 
 ## 3. Copy and paste AI-generated HTML
 
@@ -31,6 +46,11 @@ The Files **Save** button and **Saved files** list use this browser's local stor
 2. Copy the HTML code from the AI response. Copy only the code, without explanatory text or the opening and closing Markdown code fences.
 3. Click inside the HTML editor and paste using **Ctrl+V** on Windows/Linux or **Command+V** on Mac.
 4. Check the live preview, which updates as you edit. If the AI response includes CSS inside `<style>` or JavaScript inside `<script>`, keep those parts in the complete HTML document. If it gives separate CSS or JavaScript files, ask for a single HTML document or use **Switch to Advanced** to paste each part into its matching editor.
+
+
+**Paste the complete HTML into the editor**
+
+<img src="images/html-studio/step-04.png" alt="HTML Studio editor containing the generated Factors of 12 HTML code." loading="lazy" style="display: block; max-width: 100%; height: auto;">
 
 ## 4. Save the project in the cloud
 
@@ -44,6 +64,16 @@ To update the cloud project you last saved or opened, click **My cloud → Save 
 
 Cloud saving is manual. Save again after editing, and wait for the success message before leaving the page.
 
+
+**Save a new cloud project**
+
+<img src="images/html-studio/step-05.png" alt="My cloud dialog with a project name and Save as new copy button." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
+
+**Wait for the saved confirmation**
+
+<img src="images/html-studio/step-06.png" alt="My cloud dialog showing the cloud save confirmation and saved project." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
 ## 5. View and reopen previously saved projects
 
 1. Open HTML Studio and sign in if needed.
@@ -54,6 +84,11 @@ Cloud saving is manual. Save again after editing, and wait for the success messa
 
 Opening a project replaces the code in the editors. Save any work you want to keep first. If an unsaved-changes warning appears, cancel and save before continuing.
 
+
+**Reopen a saved project**
+
+<img src="images/html-studio/step-07.png" alt="My cloud project list with Open and Reopen controls." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
 ## 6. Share a project preview URL
 
 1. Open the project you want to share and check its preview. Save your latest changes to the cloud.
@@ -62,6 +97,21 @@ Opening a project replaces the code in the editors. Save any work you want to ke
 4. Select **Live Output Only (Recommended)** to make the link open the rendered webpage.
 5. Click **Copy Link**. Paste the complete link into your message or assignment submission.
 6. Click **Open** in the sharing dialog to test the preview in a new tab. Click **Done** when finished.
+
+
+**Choose the preview-sharing options**
+
+<img src="images/html-studio/step-08.png" alt="Share and QR dialog with Cloud Web and Live Output Only selected." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
+
+**Copy the complete preview link**
+
+<img src="images/html-studio/step-09.png" alt="Share and QR dialog with Copy Link control and project QR code." loading="lazy" style="display: block; max-width: 100%; height: auto;">
+
+
+**Open and check the shared preview**
+
+<img src="images/html-studio/step-10.png" alt="Shared Factors of 12 webpage displayed as the live output preview." loading="lazy" style="display: block; max-width: 100%; height: auto;">
 
 The preview URL contains a snapshot of the HTML, CSS, and JavaScript currently in the editors. It does not automatically update when you edit or save the cloud project. After making changes, open **Share & QR** again and copy a fresh link. Anyone with the link can view the shared code's output; include only content you intend to share.
 
