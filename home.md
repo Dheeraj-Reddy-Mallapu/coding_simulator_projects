@@ -31,6 +31,7 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 
 | Learning Website | What It’s For |
 | --- | --- |
+| **[Prompt Engineering: Quick Guide & TLM Prompts](?file=prompt-engineering-tlm.md)** | Copy prompts, choose Class 6–9 HTML or Telangana SCERT math topics, and create teaching materials |
 | **[Class 6 Math: Block Coding](https://edulabs.technikh.com/activities/6/mathematics/factors-and-multiples/math-blocks/index.html)** | Explore factors and multiples using block coding |
 | **[Class 6 Python Turtle: Draw with Code](?file=python-turtle-class6.md)** | Draw shapes, explore loops, and create colourful patterns using Python Studio |
 | **[Class 6 Math: Factors & Multiples](https://edulabs.technikh.com/activities/6/mathematics/factors-and-multiples/sliding-grid-kit/index.html)** | Explore multiples, common multiples, LCM, factors, common factors, HCF, prime and composite numbers, co-prime numbers, and prime factorisation |
