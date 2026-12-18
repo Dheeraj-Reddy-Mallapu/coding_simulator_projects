@@ -4,30 +4,58 @@
 
 **Be the director of a drawing turtle!** Give it instructions to move, turn, and draw. You will learn commands, angles, loops, and variables while making your own pictures.
 
-## Get Started
+## Load a Turtle Example from the IDE
 
-1. Open **[Python Studio](https://pythonstudio.technikh.com/)**.
-2. Copy **one complete example at a time** into the code editor, replacing the previous example.
-3. Run the code and look at the drawing output. If a Turtle mode or graphics view is offered, use it for these activities.
-4. Predict what a change will do, change one number or colour, and run again.
+1. Open **[Python Studio](https://pythonstudio.technikh.com/)** and click **Practice** above the code editor. Close the startup quiz first if it is covering the editor.
+2. In **Topic**, choose **Turtle: Class 6 Math**.
+3. Choose **Square: perimeter** from the example list. Leave the difficulty filters on **All** or **Beginner**.
+4. Scroll down in the Practice dialog and click **Load into Editor**. The example code now appears in the editor.
 
-These examples use Python's `turtle` module. If the site reports that Turtle or graphics are unavailable, ask your teacher to help open a Turtle-capable environment.
+## Select the Runtime in Phone Preview
 
-## Meet Your Drawing Commands
+1. Find the phone preview beside or below the editor. Use **Student view** if you want the phone layout.
+2. Open the runtime menu at the top of the phone preview; its default is **Pyodide**.
+3. Select **Skulpt (Turtle)**.
+4. Press the green **Run** button in the phone preview. Look at the square in the turtle area and the printed perimeter in **App Output**.
+
+Use **Run** for these lessons. Automated practice verification and line stepping require Pyodide and do not support Turtle drawing.
+
+## Predict, Change, and Run Again
+
+1. In the loaded square code, find `side_cm = 5`. Run it once to see the starting square.
+2. Before changing it, predict: what will the perimeter be when the side is 4 cm? Will the square be bigger or smaller?
+3. Change that line to `side_cm = 4`.
+4. Press **Run** again in phone preview.
+5. Compare the drawing and printed answer with your prediction: the square is smaller and the perimeter is **16 cm**.
+6. Try another side length and repeat. Each Run starts a new drawing.
+
+To try another built-in lesson, open **Practice**, select another example under **Turtle: Class 6 Math**, and click **Load into Editor**. Check that the phone runtime is still **Skulpt (Turtle)** before running.
+
+Phone share links preserve the runtime choice. In a fullscreen phone preview, return to the full app to edit the code. Runtime assets need a connection on first load; execution happens in your browser.
+
+## Read the Commands
 
 | Command | Meaning |
 | --- | --- |
-| `import turtle` | Makes Turtle drawing tools available. |
-| `pen = turtle.Turtle()` | Creates a turtle named `pen`. |
-| `pen.forward(100)` | Moves forward 100 drawing units, often called pixels. |
-| `pen.right(90)` | Turns clockwise by 90 degrees, a quarter-turn. |
-| `pen.left(90)` | Turns anticlockwise by 90 degrees. |
-| `pen.color("blue")` | Changes the pen colour. |
-| `pen.penup()` | Moves without drawing. |
-| `pen.pendown()` | Starts drawing again. |
-| `turtle.done()` | Finishes the setup and keeps the drawing window open in desktop Python. |
+| `import turtle` | Load the drawing tools. |
+| `turtle.Screen()` | Set up the drawing area. |
+| `turtle.Turtle()` | Create a drawing pen, initially facing right. |
+| `pen.forward(100)` | Move 100 pixels in the current direction. |
+| `pen.backward(50)` | Move backward without changing direction. |
+| `pen.left(90)` / `pen.right(90)` | Turn by an angle in degrees. |
+| `pen.penup()` / `pen.pendown()` | Move without drawing / start drawing again. |
+| `pen.goto(x, y)` | Move to a position; the centre is `(0, 0)`, positive x is right, positive y is up. |
+| `pen.color("blue")` | Choose a colour. |
+| `pen.dot(8, "red")` | Draw a dot. |
+| `pen.write("0")` | Write a label at the pen position. |
+| `pen.speed(0)` | Draw at the fastest turtle speed. |
+| `print(...)` | Show a calculation in text output. |
 
-The turtle starts facing right. A turn changes its direction; it does not move it forward. Lines beginning with `#` are comments for people to read.
+Pixels are screen distances, not centimetres. We choose a scale to represent mathematical lengths. Smaller phone screens may clip large drawings; reduce the scale or side length. Each example starts a new drawing when Run is pressed. These scripts do not need `turtle.done()` in this IDE.
+
+## More Examples to Copy and Explore
+
+Copy **one complete example at a time** into the editor, replacing the previous code. Select **Skulpt (Turtle)** and press **Run** in phone preview. Lines beginning with `#` are comments for people to read.
 
 ## Activity 1: Draw the Letter L
 
@@ -45,8 +73,6 @@ pen.forward(100)
 pen.backward(100)
 pen.right(90)
 pen.forward(70)
-
-turtle.done()
 ```
 
 **What happens:** The turtle draws up, returns along the same line, and then draws right to make an L.
@@ -67,8 +93,6 @@ pen.pensize(3)
 for side in range(4):
     pen.forward(100)
     pen.right(90)
-
-turtle.done()
 ```
 
 `range(4)` repeats the two indented instructions **four times**. `side` takes a new value each time through the loop.
@@ -91,8 +115,6 @@ for pair in range(2):
     pen.right(90)
     pen.forward(80)
     pen.right(90)
-
-turtle.done()
 ```
 
 **Try it:** Make both side lengths equal. Which shape do you get? Calculate the rectangle's perimeter using `2 × (length + width)`.
@@ -115,8 +137,6 @@ turn = 360 / sides
 for side in range(sides):
     pen.forward(length)
     pen.left(turn)
-
-turtle.done()
 ```
 
 | Set `sides` to | Shape | Turn at each corner |
@@ -149,8 +169,6 @@ for step in range(5):
     pen.forward(30)
     pen.right(90)
     pen.forward(30)
-
-turtle.done()
 ```
 
 **Try it:** Make seven steps, or change both `30` values to `20`. Why does the turtle face right again after each step?
@@ -172,8 +190,6 @@ for line in range(40):
     pen.color(colours[line % 4])
     pen.forward(5 + line * 3)
     pen.right(91)
-
-turtle.done()
 ```
 
 `line` counts from 0 to 39. `% 4` gives remainders 0, 1, 2, 3 repeatedly, letting us cycle through the four colours. `speed(0)` draws at the fastest speed.
@@ -195,12 +211,12 @@ Explain your drawing to a friend: **Which instructions repeat? What does each va
 
 | Problem | What to check |
 | --- | --- |
-| `IndentationError` | Put four spaces before every instruction inside a loop. Keep `turtle.done()` outside the loop. |
+| `IndentationError` | Put four spaces before every instruction inside a loop. |
 | `SyntaxError` near a loop | End the `for` line with a colon `:` and check brackets and quotes. |
 | `NameError` | Check spelling and capital letters. Use `pen` consistently after creating it. |
 | Shape goes off the drawing area | Reduce the forward distances, number of steps, or spiral repetitions. |
-| Turtle or graphics are unavailable | Ask your teacher to check the site's graphics support or help you use another Turtle-capable environment. |
-| Old drawing remains visible | Clear or reset the drawing output before running the next complete example. |
+| Turtle or graphics are unavailable | Select **Skulpt (Turtle)** in the phone runtime menu, then press **Run**. Check your connection if runtime assets have not loaded. |
+| Old drawing remains visible | Press **Run** in phone preview to start a new drawing with the current code. |
 
 ## Quick Check
 
