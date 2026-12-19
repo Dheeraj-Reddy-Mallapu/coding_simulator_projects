@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask AI Better · Student Guide to ChatGPT &amp; School Learning</title>
+  <style>
+    :root {
+      --bg: #f6faf6;
+      --surface: #ffffff;
+      --surface-soft: #eef7f1;
+      --ink: #17241d;
+      --muted: #52655a;
+      --line: #d7e5dc;
+      --green: #1f8f5f;
+      --green-dark: #166b47;
+      --green-soft: #e4f6ec;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --blue: #0369a1;
+      --blue-soft: #e0f2fe;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(23, 36, 29, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, #daf3e4 0, transparent 28%),
+        radial-gradient(circle at 92% 10%, #fef3c7 0, transparent 25%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid #bfe7cf;
+      padding: 6px 11px;
+      border-radius: 999px;
+    }
+
+    .home-link:hover { background: #d2efe0; }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+
+    .nav-pills a:hover {
+      color: var(--green-dark);
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef9f2 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .analogy-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .analogy-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .analogy-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .analogy-card span {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 72px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .sec-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: clamp(19px, 3vw, 23px);
+      line-height: 1.25;
+    }
+
+    .sec-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    /* Weak vs Smart Chat Demo */
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-btn {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .toggle-btn.active-bad {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .toggle-btn.active-good {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .chat-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #f9fcfa;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bubble {
+      max-width: 90%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+    }
+
+    .bubble.student {
+      align-self: flex-end;
+      background: #e6f4ea;
+      border: 1px solid #bfe3ca;
+    }
+
+    .bubble.student.bad {
+      background: var(--rose-soft);
+      border-color: #fecdd3;
+    }
+
+    .bubble.ai {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .bubble-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .why-banner {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .why-banner.bad { background: var(--rose-soft); color: #881337; }
+    .why-banner.good { background: var(--green-soft); color: #14532d; }
+
+    /* 4-Step Magic Formula */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .step-card {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fcfefd;
+    }
+
+    .step-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .s1 .step-pill { background: var(--blue-soft); color: var(--blue); }
+    .s2 .step-pill { background: var(--amber-soft); color: #92400e; }
+    .s3 .step-pill { background: var(--violet-soft); color: var(--violet); }
+    .s4 .step-pill { background: var(--green-soft); color: var(--green-dark); }
+
+    .step-card h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .step-card p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .step-example {
+      font-size: 12.5px;
+      background: #f3f7f4;
+      padding: 6px 9px;
+      border-radius: 8px;
+      color: var(--ink);
+    }
+
+    /* Interactive Prompt Builder */
+    .builder-box {
+      border: 2px solid #bfe3ca;
+      background: #f4fbf6;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .builder-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field select,
+    .field input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #bfd3c6;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .field select:focus,
+    .field input[type="text"]:focus {
+      outline: 2px solid var(--green);
+      border-color: var(--green);
+    }
+
+    .goal-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .goal-pill {
+      border: 1px solid #bfd3c6;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .goal-pill.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .prompt-output-wrap {
+      background: var(--surface);
+      border: 1px solid #bfe3ca;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .prompt-output {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+      margin: 0 0 12px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--green-dark); }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid #bfe3ca;
+      padding: 7px 11px;
+      border-radius: 9px;
+    }
+
+    .btn-link:hover { background: #d2efe0; }
+
+    /* Everyday Study Superpowers */
+    .powers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .power-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #fcfefd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .power-card h3 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+    }
+
+    .power-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .mini-prompt {
+      background: #f3f7f4;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink);
+    }
+
+    .copy-small {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid #b5d5c1;
+      color: var(--green-dark);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-small:hover { background: var(--green-soft); }
+
+    /* Class-Based Examples Tabs */
+    .class-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .class-tab {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .class-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .ex-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #fcfefd;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subject-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .ex-card h3 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .ex-tip {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Golden Rules & Mini Quiz */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .rule-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fffdf6;
+    }
+
+    .rule-card strong {
+      display: block;
+      font-size: 14.5px;
+      margin-bottom: 4px;
+    }
+
+    .rule-card span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .quiz-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfefd;
+    }
+
+    .quiz-item h4 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+    }
+
+    .quiz-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-btn {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .quiz-btn:hover { border-color: var(--green); background: #f5fbf7; }
+
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 9px;
+      display: none;
+    }
+
+    .quiz-feedback.ok { display: block; background: var(--green-soft); color: #14532d; }
+    .quiz-feedback.nope { display: block; background: var(--amber-soft); color: #92400e; }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 640px) {
+      section.card-section, .hero { padding: 18px 14px; }
+      .bubble { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="home-link" href="index.html?file=home.md" target="_top">← Home</a>
+        <span class="brand-title">Ask AI Better · Student Guide</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="#what-is-ai">1. What is a Prompt?</a>
+        <a href="#magic-formula">2. 4-Step Builder</a>
+        <a href="#superpowers">3. Study Tricks</a>
+        <a href="#class-examples">4. Class Examples</a>
+        <a href="#rules-check">5. Rules &amp; Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="badge">FOR CLASSES 5 – 10 · EVERYDAY SCHOOL LEARNING</span>
+      <h1>Turn ChatGPT &amp; AI into your smartest study buddy.</h1>
+      <p>
+        AI tools like <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, and <strong>Microsoft Copilot</strong> can explain tough chapters, quiz you before tests, and help you build cool HTML/Python projects. The secret is learning <strong>how to ask</strong>!
+      </p>
+
+      <div class="analogy-strip">
+        <div class="analogy-card">
+          <strong>🤖 What is AI?</strong>
+          <span>A super-fast helper that has read millions of books—but it cannot read your mind.</span>
+        </div>
+        <div class="analogy-card">
+          <strong>💬 What is a Prompt?</strong>
+          <span>Just the question or instruction you type to AI. Better instructions = better help!</span>
+        </div>
+        <div class="analogy-card">
+          <strong>🧠 Your Job as a Student</strong>
+          <span>Don't just copy answers—ask AI to explain, give hints, and check your thinking.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. WHAT IS A PROMPT (WEAK VS SMART) -->
+    <section class="card-section" id="what-is-ai">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <h2>Why Some Questions Work Better Than Others</h2>
+      </div>
+      <p class="sec-sub">
+        Click the two buttons below to see how changing your prompt changes the answer you get from AI.
+      </p>
+
+      <div class="compare-controls">
+        <button class="toggle-btn active-bad" id="btnWeak" onclick="showComparison('weak')">❌ Weak Prompt: "Explain fractions"</button>
+        <button class="toggle-btn" id="btnSmart" onclick="showComparison('smart')">✅ Smart Prompt (Class + Example + Practice)</button>
+      </div>
+
+      <div class="chat-box">
+        <div class="bubble student bad" id="demoStudentBubble">
+          <span class="bubble-label">You typed</span>
+          <span id="demoPromptText">Explain fractions</span>
+        </div>
+        <div class="bubble ai">
+          <span class="bubble-label">AI replies</span>
+          <span id="demoAiText">A fraction represents a part of a whole or, more generally, any number of equal parts. Formally, a rational number can be expressed as a quotient p/q where q ≠ 0, consisting of a numerator and denominator...</span>
+        </div>
+      </div>
+      <div class="why-banner bad" id="demoWhy">
+        Too short! AI didn't know your class, so it gave a long textbook definition without examples or practice.
+      </div>
+    </section>
+
+    <!-- 2. THE 4-STEP MAGIC FORMULA + INTERACTIVE BUILDER -->
+    <section class="card-section" id="magic-formula">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <h2>The 4-Step Prompt Recipe (Step by Step)</h2>
+      </div>
+      <p class="sec-sub">
+        Whenever you ask AI about a school chapter, follow these 4 easy steps. You don't need fancy English—just be clear!
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card s1">
+          <span class="step-pill">STEP 1 · WHO &amp; WHAT</span>
+          <h3>Tell your Class &amp; Topic</h3>
+          <p>So AI uses words that match your textbook level.</p>
+          <div class="step-example">"I am in Class 6, learning LCM and HCF."</div>
+        </div>
+        <div class="step-card s2">
+          <span class="step-pill">STEP 2 · YOUR GOAL</span>
+          <h3>Say what help you need</h3>
+          <p>Explain, quiz me, give hints, or check my mistake?</p>
+          <div class="step-example">"Explain the difference between them..."</div>
+        </div>
+        <div class="step-card s3">
+          <span class="step-pill">STEP 3 · STYLE</span>
+          <h3>Pick how it should reply</h3>
+          <p>Ask for short points, a story, or a real-life example.</p>
+          <div class="step-example">"...using a pizza or bus-timing example in 5 short lines."</div>
+        </div>
+        <div class="step-card s4">
+          <span class="step-pill">STEP 4 · CHECK</span>
+          <h3>End with a mini test</h3>
+          <p>Make sure you actually understood it!</p>
+          <div class="step-example">"Then ask me 1 easy question and wait for my answer."</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE BUILDER -->
+      <div class="builder-box">
+        <p class="builder-title">🛠️ Interactive Prompt Builder — Mix &amp; Copy Your Own!</p>
+
+        <div class="builder-grid">
+          <div class="field">
+            <label for="bClass">1. My Class</label>
+            <select id="bClass" onchange="buildPrompt()">
+              <option value="Class 5">Class 5</option>
+              <option value="Class 6" selected>Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bSubject">2. Subject</label>
+            <select id="bSubject" onchange="syncTopicSuggestion(); buildPrompt();">
+              <option value="Maths" selected>Maths</option>
+              <option value="Science">Science</option>
+              <option value="Social Studies">Social Studies</option>
+              <option value="English">English</option>
+              <option value="HTML & Coding">HTML &amp; Coding</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bTopic">3. Chapter / Topic</label>
+            <input type="text" id="bTopic" value="Factors, Multiples, and LCM" oninput="buildPrompt()" />
+          </div>
+        </div>
+
+        <label style="display:block; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px;">4. What do you want AI to do?</label>
+        <div class="goal-pills" id="goalPills">
+          <button type="button" class="goal-pill active" data-goal="explain" onclick="setGoal(this)">Explain with a real-life example</button>
+          <button type="button" class="goal-pill" data-goal="steps" onclick="setGoal(this)">Solve step-by-step</button>
+          <button type="button" class="goal-pill" data-goal="quiz" onclick="setGoal(this)">Quiz me (don't spoil answer)</button>
+          <button type="button" class="goal-pill" data-goal="mistake" onclick="setGoal(this)">Check my answer / find my mistake</button>
+          <button type="button" class="goal-pill" data-goal="cards" onclick="setGoal(this)">Make memory tricks &amp; flashcards</button>
+          <button type="button" class="goal-pill" data-goal="html" onclick="setGoal(this)">Make a simple HTML study page</button>
+        </div>
+
+        <div class="check-row">
+          <label><input type="checkbox" id="optSimple" checked onchange="buildPrompt()" /> Use super simple English</label>
+          <label><input type="checkbox" id="optShort" checked onchange="buildPrompt()" /> Keep it short (bullet points)</label>
+          <label><input type="checkbox" id="optCheck" checked onchange="buildPrompt()" /> Ask me 1 practice question at the end</label>
+        </div>
+
+        <div class="prompt-output-wrap">
+          <pre class="prompt-output" id="builderOutput"></pre>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="builderCopyBtn" onclick="copyText('builderOutput', this)">📋 Copy This Prompt</button>
+            <a class="btn-link" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
+            <a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a>
+            <a class="btn-link" href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer">Open Copilot ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EVERYDAY SCHOOL SUPERPOWERS -->
+    <section class="card-section" id="superpowers">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <h2>6 Everyday Ways to Use AI for School</h2>
+      </div>
+      <p class="sec-sub">
+        Don't use AI just to finish homework fast—use it like a personal tutor when you are stuck or revising for exams.
+      </p>
+
+      <div class="powers-grid">
+        <div class="power-card">
+          <div>
+            <h3>🧩 1. "Explain Like I'm Stuck"</h3>
+            <p>When a textbook paragraph feels confusing, ask for an everyday story or analogy.</p>
+          </div>
+          <div class="mini-prompt" id="sp1">I am in Class [7]. Explain [photosynthesis / negative numbers] like a story using everyday things. Keep it under 6 lines.</div>
+          <button type="button" class="copy-small" onclick="copyText('sp1', this)">📋 Copy Prompt</button>
+        </div>
+
+        <div class="power-card">
+          <div>
+            <h3>💡 2. "Give Me a Hint, Not the Answer"</h3>
+            <p>Great for Maths! Ask for only the first hint so your brain still solves the puzzle.</p>
+          </div>
+          <div class="mini-prompt" id="sp2">I am trying to solve: [paste question]. Do NOT give me the final answer. Only give me Step 1 as a hint and wait for me to reply.</div>
+          <button type="button" class="copy-small" onclick="copyText('sp2', this)">📋 Copy Prompt</button>
+        </div>
+
+        <div class="power-card">
+          <div>
+            <h3>🔍 3. "Find My Mistake"</h3>
+            <p>Type your own solution or HTML/Python code first, and let AI act like a friendly checker.</p>
+          </div>
+          <div class="mini-prompt" id="sp3">Here is my answer for [topic]: [paste your steps or code]. Tell me which step is right, point out where I went wrong, and explain why.</div>
+          <button type="button" class="copy-small" onclick="copyText('sp3', this)">📋 Copy Prompt</button>
+        </div>
+
+        <div class="power-card">
+          <div>
+            <h3>🎯 4. "Quiz Me One by One"</h3>
+            <p>Practice before a class test without looking at a boring answer sheet.</p>
+          </div>
+          <div class="mini-prompt" id="sp4">Quiz me on Class [8] [Chapter name]. Ask ONLY 1 question at a time. Wait for my answer before telling me if I am right or wrong.</div>
+          <button type="button" class="copy-small" onclick="copyText('sp4', this)">📋 Copy Prompt</button>
+        </div>
+
+        <div class="power-card">
+          <div>
+            <h3>🗂️ 5. "Memory Tricks &amp; Flashcards"</h3>
+            <p>Turn hard definitions, dates, or formulas into easy rhymes or Front/Back flashcards.</p>
+          </div>
+          <div class="mini-prompt" id="sp5">Make 5 short flashcards for Class [6] [Science / History topic]. Format as Question -> Short Answer, plus one funny memory trick to remember it.</div>
+          <button type="button" class="copy-small" onclick="copyText('sp5', this)">📋 Copy Prompt</button>
+        </div>
+
+        <div class="power-card">
+          <div>
+            <h3>💻 6. "Code &amp; HTML Study Helper"</h3>
+            <p>Build mini study pages for HTML Studio or learn what each line of Python does.</p>
+          </div>
+          <div class="mini-prompt" id="sp6">I am a Class [9] student learning HTML. Create one complete HTML page with CSS that explains [Prime Numbers] with a colourful table. Keep the code easy to read and add comments.</div>
+          <button type="button" class="copy-small" onclick="copyText('sp6', this)">📋 Copy Prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CLASS-BASED SCHOOL EXAMPLES -->
+    <section class="card-section" id="class-examples">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <h2>Class-Wise School Examples (Click Your Class!)</h2>
+      </div>
+      <p class="sec-sub">
+        Pick your class to see real prompts matched to school subjects—then copy and try them right now.
+      </p>
+
+      <div class="class-tabs" id="classTabs">
+        <button type="button" class="class-tab active" onclick="renderClassExamples('c56', this)">Class 5 – 6</button>
+        <button type="button" class="class-tab" onclick="renderClassExamples('c7', this)">Class 7</button>
+        <button type="button" class="class-tab" onclick="renderClassExamples('c8', this)">Class 8</button>
+        <button type="button" class="class-tab" onclick="renderClassExamples('c9', this)">Class 9</button>
+        <button type="button" class="class-tab" onclick="renderClassExamples('c10', this)">Class 10</button>
+      </div>
+
+      <div class="examples-grid" id="classExamplesGrid"></div>
+    </section>
+
+    <!-- 5. GOLDEN RULES & QUICK CHECK -->
+    <section class="card-section" id="rules-check">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <h2>4 Golden Rules &amp; Quick Check</h2>
+      </div>
+      <p class="sec-sub">
+        Smart students follow these rules every time they chat with AI.
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <strong>1. Check the Maths &amp; Facts! 🔍</strong>
+          <span>AI sometimes makes silly arithmetic mistakes or guesses dates. Always check with your notebook or teacher.</span>
+        </div>
+        <div class="rule-card">
+          <strong>2. Try for 2 Minutes First ✍️</strong>
+          <span>Even a rough try makes your brain stronger. Paste your attempt and ask AI to check it.</span>
+        </div>
+        <div class="rule-card">
+          <strong>3. Keep Private Info Private 🔒</strong>
+          <span>Never type your phone number, address, passwords, or private school records into AI chat.</span>
+        </div>
+        <div class="rule-card">
+          <strong>4. Talk Back to AI! 💬</strong>
+          <span>If the reply is too hard or too long, reply: <em>"Make it shorter"</em> or <em>"Give a simpler example."</em></span>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <h4>Quick Check 1: You don't understand "Photosynthesis" in your textbook. Which prompt gets the best help?</h4>
+        <div class="quiz-choices">
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 1, false)">A) "Photosynthesis"</button>
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 1, true)">B) "I am in Class 7. Explain photosynthesis like a kitchen recipe in 5 bullet points, then ask me 1 check question."</button>
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 1, false)">C) "Write a 10-page college essay on plant biology."</button>
+        </div>
+        <div class="quiz-feedback" id="qf1"></div>
+      </div>
+
+      <div class="quiz-item">
+        <h4>Quick Check 2: You are stuck on a Maths problem and want to learn how to solve it yourself. What should you add to your prompt?</h4>
+        <div class="quiz-choices">
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 2, false)">A) "Just give me the final number fast."</button>
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 2, true)">B) "Don't show the final answer yet—give me only Step 1 as a hint and wait for my try."</button>
+        </div>
+        <div class="quiz-feedback" id="qf2"></div>
+      </div>
+
+      <div class="quiz-item">
+        <h4>Quick Check 3: AI gives you a long answer with difficult words. What should you do next?</h4>
+        <div class="quiz-choices">
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 3, true)">A) Reply: "Explain that again using simpler words and one real-life example."</button>
+          <button type="button" class="quiz-btn" onclick="answerQuiz(this, 3, false)">B) Copy the hard words anyway without understanding them.</button>
+        </div>
+        <div class="quiz-feedback" id="qf3"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Explore → Ask AI Clearly → Verify with Your Book → Build &amp; Share!
+    </p>
+  </main>
+
+  <script>
+    // 1. Weak vs Smart Comparison
+    function showComparison(mode) {
+      const btnWeak = document.getElementById("btnWeak");
+      const btnSmart = document.getElementById("btnSmart");
+      const stBubble = document.getElementById("demoStudentBubble");
+      const promptEl = document.getElementById("demoPromptText");
+      const aiEl = document.getElementById("demoAiText");
+      const whyEl = document.getElementById("demoWhy");
+
+      if (mode === "weak") {
+        btnWeak.className = "toggle-btn active-bad";
+        btnSmart.className = "toggle-btn";
+        stBubble.className = "bubble student bad";
+        promptEl.textContent = "Explain fractions";
+        aiEl.textContent = "A fraction represents a part of a whole or, more generally, any number of equal parts. Formally, a rational number can be expressed as a quotient p/q where q ≠ 0, consisting of a numerator and denominator...";
+        whyEl.className = "why-banner bad";
+        whyEl.textContent = "Too short! AI didn't know your class, so it gave a long textbook definition without examples or practice.";
+      } else {
+        btnWeak.className = "toggle-btn";
+        btnSmart.className = "toggle-btn active-good";
+        stBubble.className = "bubble student";
+        promptEl.textContent = "I am in Class 6. Explain equivalent fractions using a pizza example in 4 short lines. Then ask me 1 practice question and wait for my reply.";
+        aiEl.innerHTML = "1. Imagine cutting 1 pizza into <strong>2 big slices</strong> and eating <strong>1 slice</strong> (1/2).<br>2. Now imagine cutting the same pizza into <strong>4 smaller slices</strong> and eating <strong>2 slices</strong> (2/4).<br>3. You ate the exact same amount of pizza!<br>4. Fractions that look different but show the same amount (like 1/2 = 2/4 = 3/6) are <strong>equivalent fractions</strong>.<br><br><strong>Your turn:</strong> If a chocolate bar has 8 pieces and you eat 4, is that equivalent to 1/2?";
+        whyEl.className = "why-banner good";
+        whyEl.textContent = "Awesome! Telling AI your Class + Example + Length + Practice Question turned it into a real tutor.";
+      }
+    }
+
+    // 2. Interactive Prompt Builder
+    let currentGoal = "explain";
+
+    const subjectDefaults = {
+      "Maths": "Factors, Multiples, and LCM",
+      "Science": "States of Matter / Electricity",
+      "Social Studies": "Water Cycle and Rivers",
+      "English": "Active and Passive Voice",
+      "HTML & Coding": "HTML Tables and Links"
+    };
+
+    function syncTopicSuggestion() {
+      const subj = document.getElementById("bSubject").value;
+      const input = document.getElementById("bTopic");
+      if (Object.values(subjectDefaults).includes(input.value) || !input.value.trim()) {
+        input.value = subjectDefaults[subj] || "My Chapter";
+      }
+    }
+
+    function setGoal(btn) {
+      document.querySelectorAll("#goalPills .goal-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentGoal = btn.dataset.goal;
+      buildPrompt();
+    }
+
+    function buildPrompt() {
+      const cls = document.getElementById("bClass").value;
+      const subj = document.getElementById("bSubject").value;
+      const topic = document.getElementById("bTopic").value.trim() || "[my topic]";
+      const simple = document.getElementById("optSimple").checked;
+      const shortOut = document.getElementById("optShort").checked;
+      const askCheck = document.getElementById("optCheck").checked;
+
+      let taskLine = "";
+      if (currentGoal === "explain") {
+        taskLine = `Explain "${topic}" using a fun real-life example from everyday life.`;
+      } else if (currentGoal === "steps") {
+        taskLine = `Show me 1 worked example on "${topic}" step by step, explaining why each step works.`;
+      } else if (currentGoal === "quiz") {
+        taskLine = `Quiz me on "${topic}". Ask me ONLY 1 question at a time and do not show the answer until I reply.`;
+      } else if (currentGoal === "mistake") {
+        taskLine = `Check my work on "${topic}" below. Tell me what is right, point out any mistake, and give a hint to fix it.\nMy work: [paste your answer or code here]`;
+      } else if (currentGoal === "cards") {
+        taskLine = `Create 5 quick revision flashcards (Question -> Short Answer) and 1 easy memory trick for "${topic}".`;
+      } else if (currentGoal === "html") {
+        taskLine = `Create one complete, beginner-friendly HTML file with embedded CSS that teaches "${topic}" visually (with a clean table or cards). Add short comments so I can read the code.`;
+      }
+
+      const rules = [];
+      if (simple) rules.push("use simple language suitable for " + cls);
+      if (shortOut && currentGoal !== "html") rules.push("keep it short in clear bullet points");
+
+      let text = `I am a ${cls} student studying ${subj}.\n${taskLine}`;
+      if (rules.length) {
+        text += `\nPlease ${rules.join(" and ")}.`;
+      }
+      if (askCheck && currentGoal !== "quiz" && currentGoal !== "html") {
+        text += `\nAt the end, ask me 1 practice question and wait for my answer before showing the solution.`;
+      }
+
+      document.getElementById("builderOutput").textContent = text;
+    }
+
+    // 4. Class-Based Examples Data
+    const CLASS_EXAMPLES = {
+      c56: [
+        {
+          subject: "Class 6 · Maths",
+          title: "Factors, Multiples & LCM",
+          prompt: "I am in Class 6. Explain the difference between a factor and a multiple using the number 12. Then show how two school bells ringing every 4 and 6 minutes help us find LCM. Keep it short and ask me 1 question at the end.",
+          tip: "Turns a confusing word pair into two clear pictures."
+        },
+        {
+          subject: "Class 6 · Science",
+          title: "Electric Circuits & Conductors",
+          prompt: "I am in Class 6. Explain why a copper wire lights up a bulb with a battery, but a plastic scale does not. Give 3 everyday examples of conductors and 3 insulators in a simple table.",
+          tip: "Great before building Electric Kit activities!"
+        },
+        {
+          subject: "Class 5–6 · English",
+          title: "Story Summary & New Words",
+          prompt: "I am in Class 6. Give me 5 simple meanings and example sentences for these textbook words: [paste 5 words]. Make the sentences about school life.",
+          tip: "Easy vocabulary practice without dictionary confusion."
+        },
+        {
+          subject: "Class 6 · Coding",
+          title: "Python Turtle Loops",
+          prompt: "I am in Class 6 learning Python Turtle. Show me how a for loop draws a square in 4 lines of code. Explain what each line does in simple words, then challenge me to change it into a triangle.",
+          tip: "Works right inside Python Studio!"
+        }
+      ],
+      c7: [
+        {
+          subject: "Class 7 · Maths",
+          title: "Simple Equations (Balance Method)",
+          prompt: "I am in Class 7. Show me how to solve 3x + 5 = 20 using the balance scale idea. Explain each step simply and check the final answer by putting x back into the equation.",
+          tip: "Helps you see WHY we subtract or divide both sides."
+        },
+        {
+          subject: "Class 7 · Science",
+          title: "Acids, Bases & Indicators",
+          prompt: "I am in Class 7. Make a quick table comparing acids and bases using lemon juice, soap, and turmeric/litmus tests. Include 1 common mistake students make.",
+          tip: "Fast revision table before science lab or quiz."
+        },
+        {
+          subject: "Class 7 · Social",
+          title: "Compare & Remember Key Facts",
+          prompt: "I am in Class 7 studying [Chapter name]. Give me 5 short bullet points of the most important facts and 3 multiple-choice questions to test me one by one.",
+          tip: "Turns long history/geography chapters into bite-sized review."
+        },
+        {
+          subject: "Class 7 · HTML",
+          title: "HTML Forms & Tables",
+          prompt: "I am in Class 7 learning HTML. Write a small HTML page with a 3-row timetable using <table>, <th>, and <td>, plus a tiny feedback form. Keep CSS simple inside <style>.",
+          tip: "Paste directly into HTML Studio to preview!"
+        }
+      ],
+      c8: [
+        {
+          subject: "Class 8 · Maths",
+          title: "Direct vs. Inverse Proportion",
+          prompt: "I am in Class 8. Explain the difference between direct proportion and inverse proportion using a pocket-money example and a workers-painting-a-wall example. Give me 2 word problems to guess which type each is.",
+          tip: "Stops mix-ups between direct and inverse word problems."
+        },
+        {
+          subject: "Class 8 · Science",
+          title: "Cell Structure Analogy",
+          prompt: "I am in Class 8. Compare a plant cell to a school campus (nucleus = principal's office, cell wall = boundary wall, etc.). Make a 6-row table showing Part | School Job | Real Cell Job.",
+          tip: "Memory analogies help you recall all organelle functions."
+        },
+        {
+          subject: "Class 8 · Maths",
+          title: "Algebraic Identities Practice",
+          prompt: "I am in Class 8 practicing (a + b)^2 = a^2 + 2ab + b^2. Give me 1 medium question, wait for my step-by-step try, and tell me if I missed the 2ab term.",
+          tip: "Catches the #1 algebra mistake automatically."
+        },
+        {
+          subject: "Class 8 · HTML & JS",
+          title: "Interactive Flashcard Page",
+          prompt: "I am in Class 8. Create a single HTML file with a 'Show Answer' <details> toggle for 4 Science revision questions. Keep the code clean so I can edit the questions myself.",
+          tip: "Uses HTML <details> and <summary> tags cleanly."
+        }
+      ],
+      c9: [
+        {
+          subject: "Class 9 · Maths",
+          title: "Polynomials & Factorisation",
+          prompt: "I am in Class 9. Explain what the 'zero of a polynomial' means geometrically and algebraically in simple steps. Show 1 worked example for x^2 - 5x + 6 and ask me to factorise x^2 - 7x + 12.",
+          tip: "Connects algebra formulas to what a graph actually looks like."
+        },
+        {
+          subject: "Class 9 · Maths",
+          title: "Co-Prime & Number Theory Check",
+          prompt: "I am in Class 9. Explain why 8 and 9 are co-prime even though neither is a prime number. Then give me 4 pairs of numbers and ask me which pairs are co-prime.",
+          tip: "Clears up a very common prime vs. co-prime confusion."
+        },
+        {
+          subject: "Class 9 · Science",
+          title: "Newton's Laws in Daily Life",
+          prompt: "I am in Class 9. Explain Newton's 3 Laws of Motion using a bus ride, kicking a football vs. a rock, and a balloon rocket. Keep each law to 3 clear lines.",
+          tip: "Connects physics definitions to everyday motion."
+        },
+        {
+          subject: "Class 9 · HTML Lab",
+          title: "Interactive Number Sieve / TLM",
+          prompt: "I am a Class 9 student learning HTML. Write one complete HTML page with CSS that builds a 1 to 50 number table highlighting prime numbers in green and composite numbers in yellow, with a hover title showing each number's factors.",
+          tip: "Combines Class 9 HTML tables with Maths!"
+        }
+      ],
+      c10: [
+        {
+          subject: "Class 10 · Maths",
+          title: "Quadratic Equations Check",
+          prompt: "I am in Class 10. Help me check if I used the quadratic formula correctly for 2x^2 - 5x + 2 = 0. Do not solve it immediately—ask me what values I got for a, b, c, and the discriminant first.",
+          tip: "Interactive step-checking catches sign errors early."
+        },
+        {
+          subject: "Class 10 · Science",
+          title: "Chemical Equations & Balancing",
+          prompt: "I am in Class 10. Walk me through balancing Fe + H2O -> Fe3O4 + H2 one element at a time. Explain why we change coefficients and never subscripts.",
+          tip: "Reinforces the core balancing rule."
+        },
+        {
+          subject: "Class 10 · English / Social",
+          title: "5-Point Exam Answer Structure",
+          prompt: "I am in Class 10 preparing for board-style short answers. Show me how to structure a crisp 4-mark answer on [Topic] with a 1-line intro, 3 clear headings, and 1 concluding line.",
+          tip: "Builds clear exam-writing structure instead of long paragraphs."
+        },
+        {
+          subject: "Class 10 · Coding / AI",
+          title: "Debug Python Logic",
+          prompt: "I am in Class 10. My Python loop is printing the wrong sum: [paste code]. Explain in 3 short sentences why the bug happens and let me try fixing it before showing the corrected code.",
+          tip: "Builds real debugging skills instead of blind copy-paste."
+        }
+      ]
+    };
+
+    function renderClassExamples(key, clickedBtn) {
+      if (clickedBtn) {
+        document.querySelectorAll("#classTabs .class-tab").forEach((b) => b.classList.remove("active"));
+        clickedBtn.classList.add("active");
+      }
+      const grid = document.getElementById("classExamplesGrid");
+      const items = CLASS_EXAMPLES[key] || [];
+      grid.innerHTML = "";
+      items.forEach((item, idx) => {
+        const promptId = `ce-${key}-${idx}`;
+        const card = document.createElement("div");
+        card.className = "ex-card";
+        card.innerHTML = `
+          <span class="subject-tag">${escapeHtml(item.subject)}</span>
+          <h3>${escapeHtml(item.title)}</h3>
+          <div class="mini-prompt" id="${promptId}">${escapeHtml(item.prompt)}</div>
+          <p class="ex-tip">💡 ${escapeHtml(item.tip)}</p>
+          <button type="button" class="copy-small" onclick="copyText('${promptId}', this)">📋 Copy Prompt</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 5. Mini Quiz
+    function answerQuiz(btn, qNum, isCorrect) {
+      const fb = document.getElementById(`qf${qNum}`);
+      if (isCorrect) {
+        fb.className = "quiz-feedback ok";
+        if (qNum === 1) fb.textContent = "✓ Spot on! Naming your class, asking for an analogy + bullet points, and ending with a question gives the clearest reply.";
+        if (qNum === 2) fb.textContent = "✓ Yes! Asking for only Step 1 turns AI into a tutor instead of spoiling your practice.";
+        if (qNum === 3) fb.textContent = "✓ Great habit! Always ask follow-up questions until the idea truly clicks.";
+      } else {
+        fb.className = "quiz-feedback nope";
+        if (qNum === 1) fb.textContent = "Not quite — try the option that tells AI your Class, preferred style, and a quick check question.";
+        if (qNum === 2) fb.textContent = "If you ask for only the final answer, you won't know how to solve similar questions in an exam!";
+        if (qNum === 3) fb.textContent = "Never stop at confusing text—tell AI to simplify or give a better example.";
+      }
+    }
+
+    // Helpers
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      const done = () => {
+        const original = btn.textContent;
+        btn.textContent = "✓ Copied!";
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      callback();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // Initialize interactive parts
+    buildPrompt();
+    renderClassExamples("c56");
+  </script>
+</body>
+</html>
