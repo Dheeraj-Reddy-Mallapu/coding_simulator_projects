@@ -229,6 +229,7 @@
       "home.md",
       "python-lab-activities-classes-6-8.md",
       "html-studio-guide.md",
+      "prompt-engineering-for-students.html",
       "prompt-engineering-tlm.md",
       "python-turtle-class6.md",
       "wizbot-activities.md",
@@ -299,6 +300,15 @@
           viewerEl.querySelectorAll('a[href^="http"]').forEach((link) => {
             link.target = "_blank";
             link.rel = "noopener noreferrer";
+          });
+          viewerEl.querySelectorAll('a[href^="?file="]').forEach((link) => {
+            link.addEventListener("click", (event) => {
+              const targetFile = new URL(link.href, window.location.href).searchParams.get("file");
+              if (targetFile) {
+                event.preventDefault();
+                loadLesson(targetFile);
+              }
+            });
           });
         }
       } catch (error) {
