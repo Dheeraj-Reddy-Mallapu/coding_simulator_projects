@@ -147,6 +147,41 @@ An A4 race board for **2–4 players**. Players compare the fraction on their la
 
 **Design idea:** Use one consistent comparison target for an introductory game, then create a new version with a different target.
 
+## Educational Board Game Design Competition
+
+### Divisions and Participation
+
+| Division | Grades |
+| --- | --- |
+| Junior | 5–7 |
+| Senior | 8–10 |
+
+Both divisions can allow **solo entries** and **teams of 2–4 students**. Judge solo and team entries separately within each age division.
+
+Games may teach any educational subject from any grade's textbook curriculum: Mathematics, Science, History, Geography, languages (English, Telugu, Hindi), Computer Science, or coding.
+
+### Possible Awards and Recognition
+
+- Print winning students' names on their games as creators.
+- Give winners an opportunity to introduce their games in other schools.
+- Exhibit winning games and hold a game-playing session at school.
+- Present certificates and recognise students during the school assembly.
+- Offer a **People's Choice Award**, selected by student voting.
+
+### Judging Rubric
+
+| Criterion | Weight | What judges look for |
+| --- | --- | --- |
+| Learning value | 30% | A clear learning goal, accurate content, and learning through play. |
+| Gameplay and engagement | 25% | Fun, replayability, understandable rules, good pacing, and meaningful choices. |
+| Creativity and originality | 20% | A fresh theme, mechanic, or approach that goes beyond changing the appearance of a familiar game. |
+| Design and presentation | 15% | A clear rulebook, a quality prototype, coherent visuals, and usable components. |
+| Feasibility and teamwork | 10% | Practical use at school or home; depth of process for solo entries, or collaboration and division of work for teams. |
+
+The weighted criteria total **100%**. Also consider how well the game uses physical pieces, the shared tabletop, and replayability. Apply this within the rubric rather than adding an unspecified extra percentage.
+
+Each entry should include a **short pitch or playtest** explaining the learning goal, the rules, and how the game works. Keep the student-voted People's Choice Award separate from the judged score.
+
 ## Prompts to Design Your Own
 
 ```text
