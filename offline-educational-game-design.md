@@ -1,6 +1,6 @@
 # Design Offline Educational Board & Card Games
 
-[← Home](?file=home.md)
+[← Home](?file=home.md) · [Interactive Student Guide (HTML)](?file=offline-educational-game-design.html)
 
 **Choose a learning goal, make a simple prototype, test it with learners, and improve it.** Board and card games can turn classroom practice into discussion, decision-making, and repeated retrieval without screens.
 
@@ -103,6 +103,16 @@ Ask a small group to play from the written rules. Watch where they hesitate; let
 
 Change one feature at a time and play again. A lively game is useful when learners also demonstrate the intended skill.
 
+## Student-Made Games (Class 8 Astra — Reviewed & Printable)
+
+Three offline math games created by **Class 8 Astra** students, converted to printable A4 HTML boards with verified Answer Keys and small rule/question fixes documented inside each sheet:
+
+| Game | Creators | Topic & Key Fixes |
+| --- | --- | --- |
+| **[Factorisation Race](samples/offline-games/factorisation-race-class8.html)** | Akshith & Poojan Prince (8th Astra) | 24-square factorisation dice race. Added checked 24-answer key (complete factorisation `3(a−2)(a+2)` on Q23), fixed “one die” grammar, clarified START & Q24 miss rules, and added optional 8-turn points mode. |
+| **[Root Quest](samples/offline-games/root-quest-class8.html)** | Akshith & Poojan Prince (8th Astra) | 24-square square-root & cube-root dice race. **Fixed Q13** (`729` is *both* `27²` and `9³`), noted Q19/Q21 `1728` overlap, added checked Answer Key, and clarified Rules 6 & 8. |
+| **[Visualising 3D in 2D](samples/offline-games/visualising-3d-in-2d-class8.html)** | Ranaveer & Gnanakarna (8th Astra) | 20 geometry questions (faces, edges, vertices, views, nets). **Added playable 1–20 board track**, fixed Q13 (both *sphere* and *cylinder* have 0 vertices), added upright-shape notes (Q6, Q11, Q17), clarified +2 bonus rule, and added SVG diagrams for Q16/Q17 in the Answer Key. |
+
 ## Downloadable Sample Games
 
 The following PDFs were supplied as examples. They are included unchanged. The previews show the first page; open the PDF for all included boards and rules. Check the content and agree on any missing edge-case rules before classroom use.
@@ -182,6 +192,8 @@ The weighted criteria total **100%**. Also consider how well the game uses physi
 
 Each entry should include a **short pitch or playtest** explaining the learning goal, the rules, and how the game works. Keep the student-voted People's Choice Award separate from the judged score.
 
+> **AI Use Note:** Students may use AI tools (ChatGPT, Gemini, or Claude) to brainstorm ideas or draft questions, but must playtest the game, verify every answer independently, and tell judges if AI helped.
+
 ## Prompts to Design Your Own
 
 ```text
@@ -196,6 +208,6 @@ Create a printable [matching / sorting / domino] card game for Class [class] on 
 Review this classroom game for mathematical accuracy, ambiguous rules, fairness, reading load, and print usability. Test a normal turn and three edge cases. List corrections before producing the revised version: [paste game].
 ```
 
-For reusable prompt templates, see the [Prompt Engineering & TLM Guide](?file=prompt-engineering-tlm.md).
+For reusable prompt templates, see the [Student Prompt Guide (HTML)](?file=prompt-engineering-for-students.html) or the [Prompt Engineering & TLM Guide](?file=prompt-engineering-tlm.md).
 
 [← Back to Home](?file=home.md)

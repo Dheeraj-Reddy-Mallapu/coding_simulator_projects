@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Root Quest — Class 8 (Fixed &amp; Printable)</title>
+  <style>
+    :root {
+      --bg: #f4faf6;
+      --ink: #0f1f17;
+      --muted: #4b6155;
+      --teal: #14532d;
+      --teal-soft: #ecfdf5;
+      --line: #cbd5e1;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(15, 31, 23, 0.06);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--teal);
+    }
+    .toolbar button.print-btn {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 3px solid var(--teal);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--teal);
+    }
+    .subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .tagline {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    .start-finish {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal);
+      margin: 8px 0;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cell {
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 76px;
+      background: #f4fbf6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cell.bonus {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+    }
+    .cell-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .cell.bonus .cell-num { color: var(--gold); }
+    .cell-q {
+      font-size: 13px;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .rules-box {
+      margin-top: 14px;
+      border: 1.5px solid #86efac;
+      background: var(--teal-soft);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .rules-box h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--teal);
+    }
+    .rules-box ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13px;
+    }
+    .rules-box li + li { margin-top: 4px; }
+    .credits {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+    details.key-box, details.fixes-box {
+      margin-top: 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: #fff;
+    }
+    details.key-box { border-color: #86efac; background: #f0fdf4; }
+    details.fixes-box { border-color: #fcd34d; background: #fffbeb; }
+    summary { font-weight: 800; font-size: 14.5px; cursor: pointer; }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 6px 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .key-item {
+      padding: 4px 6px;
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+    }
+    .fixes-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .sheet { padding: 14px; }
+      .board { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { border: none; box-shadow: none; padding: 6px; max-width: none; }
+      .toolbar, .fixes-box { display: none; }
+      .cell { break-inside: avoid; min-height: 68px; padding: 8px; }
+      .key-box { page-break-before: always; border: 1px solid #999; background: #fff; }
+      .key-box:not([open]) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="toolbar">
+      <a href="../../index.html?file=offline-educational-game-design.html" target="_top">← Back to Game Design Guide</a>
+      <button type="button" class="print-btn" onclick="window.print()">🖨 Print Board (A4)</button>
+    </div>
+
+    <div class="header">
+      <h1>🎲 ROOT QUEST</h1>
+      <div class="subtitle">Class 8 • Mathematics • Two-Player Dice Game</div>
+    </div>
+
+    <p class="tagline">Roll the die, move across the board, and conquer square roots and cube roots!</p>
+    <div class="start-finish">▶ START (place both tokens before square 1)</div>
+
+    <div class="board" id="board"></div>
+
+    <div class="start-finish">🏁 FINISH — First player to reach or cross square 24 (and solve Q24) wins!</div>
+
+    <section class="rules-box">
+      <h2>🎲 How to Play &amp; Rules</h2>
+      <ol>
+        <li>This game is for <strong>2 players</strong>. You need <strong>one die</strong> and two small tokens.</li>
+        <li>Place both tokens at <strong>START</strong> (before square 1).</li>
+        <li>Take turns rolling the die and moving forward by the number shown.</li>
+        <li>Solve the question on your square within <strong>30 seconds</strong>. (Give positive/principal square roots.) The partner checks with the Answer Key.</li>
+        <li><strong>Correct answer:</strong> Stay on that square and earn <strong>2 points</strong>. On a <strong>⭐ BONUS</strong> square, earn <strong>3 extra points</strong> (5 points total).</li>
+        <li><strong>Wrong answer:</strong> Move back <strong>1 square</strong> (if on square 1, return to START). Do <em>not</em> answer the square you move back to. No points are awarded.</li>
+        <li><strong>Winning rule:</strong> If your roll reaches or crosses square 24, land on 24 and solve Q24. If correct, you win! If incorrect, <strong>return to your previous square</strong> and try again next turn.</li>
+        <li><strong>Optional points mode:</strong> Play 8 turns each—the highest total points wins (makes ⭐ BONUS squares really count!).</li>
+        <li>Two tokens may share the same square.</li>
+      </ol>
+    </section>
+
+    <div class="credits">
+      Game created by <strong>Akshith &amp; Poojan Prince</strong> · 8th Astra
+    </div>
+
+    <details class="fixes-box">
+      <summary>📝 Review Notes &amp; Mistakes Fixed (Click to read)</summary>
+      <ul>
+        <li><strong>Fixed Q13 wording bug:</strong> Original asked <em>“Is 729 a perfect square or cube?”</em> — <strong>729 is BOTH!</strong> (<code>27² = 729</code> AND <code>9³ = 729</code>). Updated to ask <em>“perfect square, perfect cube, or both?”</em></li>
+        <li><strong>Noted Q19 / Q21 giveaway:</strong> Q19 asks <code>∛1728</code> (= 12) and Q21 BONUS asks the cube of <code>12</code> (= 1728). Kept Q21 intact with a note—teachers can swap Q21 to <code>13³</code> or <code>11³</code> if they want a fresh bonus!</li>
+        <li><strong>Added a checked Answer Key</strong> below (missing from the original sheet).</li>
+        <li><strong>Rules &amp; grammar fixed:</strong> Changed “one dice” → “one die”, added START boundary &amp; positive-root note, clarified Q24 wrong-answer return square, and added optional 8-turn points mode.</li>
+      </ul>
+    </details>
+
+    <details class="key-box" open>
+      <summary>✅ Verified Teacher / Partner Answer Key (Fold or hide while playing)</summary>
+      <div class="key-grid" id="answerKey"></div>
+    </details>
+  </main>
+
+  <script>
+    const SQUARES = [
+      { n: 1, q: "Find √25.", a: "5" },
+      { n: 2, q: "Find √144.", a: "12" },
+      { n: 3, q: "Find ∛27.", a: "3" },
+      { n: 4, q: "Find ∛125.", a: "5" },
+      { n: 5, q: "Find √196.", a: "14" },
+      { n: 6, q: "Find √0.81.", a: "0.9" },
+      { n: 7, q: "Find ∛216.", a: "6", bonus: true },
+      { n: 8, q: "Find √400.", a: "20" },
+      { n: 9, q: "Find ∛343.", a: "7" },
+      { n: 10, q: "Find √(49/64).", a: "7/8" },
+      { n: 11, q: "Find ∛512.", a: "8" },
+      { n: 12, q: "Find √2025.", a: "45" },
+      { n: 13, q: "Is 729 a perfect square, a perfect cube, or both?", a: "Both! (27² = 729 and 9³ = 729)" },
+      { n: 14, q: "Find ∛1000.", a: "10", bonus: true },
+      { n: 15, q: "Find √0.04.", a: "0.2" },
+      { n: 16, q: "Find ∛(64/125).", a: "4/5" },
+      { n: 17, q: "Smallest number to multiply 48 by to make a perfect square?", a: "3 (48 × 3 = 144 = 12²)" },
+      { n: 18, q: "Find √2304.", a: "48" },
+      { n: 19, q: "Find ∛1728.", a: "12" },
+      { n: 20, q: "What is the square of 19?", a: "361" },
+      { n: 21, q: "Find the cube of 12.", a: "1728", bonus: true },
+      { n: 22, q: "Find √(1/100).", a: "1/10 (or 0.1)" },
+      { n: 23, q: "Smallest number to divide 54 by to get a perfect cube?", a: "2 (54 ÷ 2 = 27 = 3³)" },
+      { n: 24, q: "Find ∛4096.", a: "16" }
+    ];
+    const board = document.getElementById("board");
+    const key = document.getElementById("answerKey");
+    SQUARES.forEach((s) => {
+      const div = document.createElement("div");
+      div.className = "cell" + (s.bonus ? " bonus" : "");
+      div.innerHTML = `<div class="cell-num">${s.n}${s.bonus ? " ⭐ BONUS" : ""}</div><div class="cell-q">${s.q}</div>`;
+      board.appendChild(div);
+
+      const k = document.createElement("div");
+      k.className = "key-item";
+      k.innerHTML = `<strong>${s.n}.</strong> ${s.a}`;
+      key.appendChild(k);
+    });
+  </script>
+</body>
+</html>

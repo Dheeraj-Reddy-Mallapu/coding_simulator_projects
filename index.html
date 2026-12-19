@@ -227,6 +227,7 @@
   <script>
     const LESSON_FILES = [
       "home.md",
+      "offline-educational-game-design.html",
       "offline-educational-game-design.md",
       "python-lab-activities-classes-6-8.md",
       "html-studio-guide.md",
@@ -256,7 +257,13 @@
 
     marked.setOptions({ mangle: false, headerIds: true, breaks: true });
 
+    const LESSON_LABELS = {
+      "offline-educational-game-design.html": "Offline Game Design · Student Guide",
+      "offline-educational-game-design.md": "Offline Game Design · Handbook (MD)"
+    };
+
     function lessonLabel(file) {
+      if (LESSON_LABELS[file]) return LESSON_LABELS[file];
       return file
         .replace(/^workshop_/, "")
         .replace(/\.(md|html)$/, "")

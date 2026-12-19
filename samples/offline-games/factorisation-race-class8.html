@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factorisation Race — Class 8 (Fixed &amp; Printable)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --navy: #1e3a8a;
+      --navy-soft: #eff6ff;
+      --line: #cbd5e1;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+      --green: #166534;
+      --green-soft: #dcfce7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .sheet {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--navy);
+    }
+    .toolbar button.print-btn {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+    }
+    .subtitle {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .tagline {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+    .start-finish {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 8px 0;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .cell {
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 76px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cell.bonus {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+    }
+    .cell-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .cell.bonus .cell-num { color: var(--gold); }
+    .cell-q {
+      font-size: 13px;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .rules-box {
+      margin-top: 14px;
+      border: 1.5px solid #93c5fd;
+      background: var(--navy-soft);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .rules-box h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--navy);
+    }
+    .rules-box ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13px;
+    }
+    .rules-box li + li { margin-top: 4px; }
+    .credits {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 14px;
+      color: var(--ink);
+    }
+    details.key-box, details.fixes-box {
+      margin-top: 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: #fff;
+    }
+    details.key-box { border-color: #86efac; background: #f0fdf4; }
+    details.fixes-box { border-color: #fcd34d; background: #fffbeb; }
+    summary {
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 6px 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .key-item {
+      padding: 4px 6px;
+      background: #fff;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+    }
+    .fixes-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .sheet { padding: 14px; }
+      .board { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { border: none; box-shadow: none; padding: 6px; max-width: none; }
+      .toolbar, .fixes-box { display: none; }
+      .cell { break-inside: avoid; min-height: 68px; padding: 8px; }
+      .key-box { page-break-before: always; border: 1px solid #999; background: #fff; }
+      .key-box:not([open]) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="toolbar">
+      <a href="../../index.html?file=offline-educational-game-design.html" target="_top">← Back to Game Design Guide</a>
+      <button type="button" class="print-btn" onclick="window.print()">🖨 Print Board (A4)</button>
+    </div>
+
+    <div class="header">
+      <h1>🎲 FACTORISATION RACE</h1>
+      <div class="subtitle">Class 8 • Mathematics • Two-Player Dice Game</div>
+    </div>
+
+    <p class="tagline">Roll the die, move across the board, and solve the factorisation challenges!</p>
+    <div class="start-finish">▶ START (place both tokens before square 1)</div>
+
+    <div class="board" id="board"></div>
+
+    <div class="start-finish">🏁 FINISH — First player to reach or cross square 24 (and solve Q24) wins!</div>
+
+    <section class="rules-box">
+      <h2>🎲 How to Play &amp; Rules</h2>
+      <ol>
+        <li>This game is for <strong>2 players</strong>. You need <strong>one die</strong> and two small tokens (e.g., bottle caps or paper counters).</li>
+        <li>Place both tokens at <strong>START</strong> (before square 1).</li>
+        <li>Take turns rolling the die and moving forward by the number shown.</li>
+        <li>Factorise completely (or list all factors on square 1). You have <strong>30 seconds</strong>. The other player checks your answer using the Answer Key.</li>
+        <li><strong>Correct answer:</strong> Stay on that square and earn <strong>2 points</strong>. On a <strong>⭐ BONUS</strong> square, earn <strong>3 extra points</strong> (5 points total).</li>
+        <li><strong>Wrong answer:</strong> Move back <strong>1 square</strong> (if you are on square 1, return to START). Do <em>not</em> answer the square you move back to. No points are awarded.</li>
+        <li><strong>Winning rule:</strong> If your roll reaches or crosses square 24, land on 24 and solve Q24. If correct, you win! If incorrect, <strong>return to your previous square</strong> and try again next turn.</li>
+        <li><strong>Bonus points tiebreaker:</strong> After a winner is declared, compare bonus points—or play a fixed 8-turn match where the <strong>highest total points wins</strong>!</li>
+        <li>Two tokens may share the same square.</li>
+      </ol>
+    </section>
+
+    <div class="credits">
+      Game created by <strong>Akshith &amp; Poojan Prince</strong> · 8th Astra
+    </div>
+
+    <details class="fixes-box">
+      <summary>📝 Review Notes &amp; Small Fixes Made (Click to read)</summary>
+      <ul>
+        <li><strong>Added a checked Answer Key</strong> below (the original student sheet did not include one for checking).</li>
+        <li><strong>Grammar fixed:</strong> Changed “one dice” → “one die” (singular).</li>
+        <li><strong>Rule 6 clarified:</strong> Added what happens if you answer Square 1 wrong (return to START) and confirmed you don't re-answer the square you step back onto.</li>
+        <li><strong>Rule 8 clarified:</strong> Original said “reach or cross 24… if incorrect, stay where you are.” Clarified to return to your <em>previous square</em> if you miss Q24.</li>
+        <li><strong>Points rule connected:</strong> Added an optional 8-turn highest-score mode so the +2 / +3 bonus points actually matter (since “first to 24” otherwise ignores points).</li>
+        <li><strong>Q23 reminder:</strong> Complete factorisation is <code>3(a − 2)(a + 2)</code>, not stopping at <code>3(a² − 4)</code>!</li>
+        <li><strong>Playtest tip:</strong> Square 14 BONUS (<code>12x + 18</code>) is slightly easier than Square 13 (<code>6m² + 9m</code>); in version 2, consider swapping a harder quadratic onto BONUS square 14.</li>
+      </ul>
+    </details>
+
+    <details class="key-box" open>
+      <summary>✅ Verified Teacher / Partner Answer Key (Fold or hide while playing)</summary>
+      <div class="key-grid" id="answerKey"></div>
+    </details>
+  </main>
+
+  <script>
+    const SQUARES = [
+      { n: 1, q: "Find all the factors of 12.", a: "1, 2, 3, 4, 6, 12" },
+      { n: 2, q: "Factorise: 2x + 6", a: "2(x + 3)" },
+      { n: 3, q: "Factorise: 5a + 10", a: "5(a + 2)" },
+      { n: 4, q: "Factorise: 3x + 9y", a: "3(x + 3y)" },
+      { n: 5, q: "Factorise: 4m + 8", a: "4(m + 2)" },
+      { n: 6, q: "Factorise: 6x + 12", a: "6(x + 2)" },
+      { n: 7, q: "Factorise: 8a + 12", a: "4(2a + 3)", bonus: true },
+      { n: 8, q: "Factorise: x² + 3x", a: "x(x + 3)" },
+      { n: 9, q: "Factorise: 2y² + 6y", a: "2y(y + 3)" },
+      { n: 10, q: "Factorise: 5p² + 10p", a: "5p(p + 2)" },
+      { n: 11, q: "Factorise: 3x² + 12x", a: "3x(x + 4)" },
+      { n: 12, q: "Factorise: 4a² + 8a", a: "4a(a + 2)" },
+      { n: 13, q: "Factorise: 6m² + 9m", a: "3m(2m + 3)" },
+      { n: 14, q: "Factorise: 12x + 18", a: "6(2x + 3)", bonus: true },
+      { n: 15, q: "Factorise: x² − 9", a: "(x − 3)(x + 3)" },
+      { n: 16, q: "Factorise: a² − 16", a: "(a − 4)(a + 4)" },
+      { n: 17, q: "Factorise: x² + 5x + 6", a: "(x + 2)(x + 3)" },
+      { n: 18, q: "Factorise: x² + 7x + 12", a: "(x + 3)(x + 4)" },
+      { n: 19, q: "Factorise: x² + 8x + 15", a: "(x + 3)(x + 5)" },
+      { n: 20, q: "Factorise: x² − 25", a: "(x − 5)(x + 5)" },
+      { n: 21, q: "Factorise: x² + 9x + 20", a: "(x + 4)(x + 5)", bonus: true },
+      { n: 22, q: "Factorise: 2x² + 8x", a: "2x(x + 4)" },
+      { n: 23, q: "Factorise: 3a² − 12", a: "3(a − 2)(a + 2)" },
+      { n: 24, q: "Factorise: x² − 4x + 4", a: "(x − 2)² or (x − 2)(x − 2)" }
+    ];
+    const board = document.getElementById("board");
+    const key = document.getElementById("answerKey");
+    SQUARES.forEach((s) => {
+      const div = document.createElement("div");
+      div.className = "cell" + (s.bonus ? " bonus" : "");
+      div.innerHTML = `<div class="cell-num">${s.n}${s.bonus ? " ⭐ BONUS" : ""}</div><div class="cell-q">${s.q}</div>`;
+      board.appendChild(div);
+
+      const k = document.createElement("div");
+      k.className = "key-item";
+      k.innerHTML = `<strong>${s.n}.</strong> ${s.a}`;
+      key.appendChild(k);
+    });
+  </script>
+</body>
+</html>

@@ -31,7 +31,8 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 
 | Learning Website | What It’s For |
 | --- | --- |
-| **[Design Offline Educational Board & Card Games](?file=offline-educational-game-design.md)** | Plan, print, and play classroom games; includes four downloadable math sample packs |
+| **[Build Your Own Learning Game (Student Guide)](?file=offline-educational-game-design.html)** | Easy interactive HTML guide with Rule Builder, 3 Class 8 student-made games (+ Answer Keys), 4 sample PDFs & competition rubric |
+| **[Design Offline Educational Board & Card Games](?file=offline-educational-game-design.md)** | Teacher handbook for planning, printing, and reviewing classroom games |
 | **[Python Lab Activities: Classes 6, 7 & 8](?file=python-lab-activities-classes-6-8.md)** | Class-wise programming exercises for independent practice |
 | **[HTML Studio: Create, Save & Share Webpages](?file=html-studio-guide.md)** | Paste AI-generated HTML, preview your page, save to your school cloud, and share a link or QR code |
 | **[Ask AI Better: Student Prompt Guide](?file=prompt-engineering-for-students.html)** | Step-by-step interactive guide with class-wise school examples for using ChatGPT & AI |

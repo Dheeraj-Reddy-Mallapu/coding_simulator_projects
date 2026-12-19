@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Own Learning Game · Student Guide</title>
+  <style>
+    :root {
+      --bg: #f6faf6;
+      --surface: #ffffff;
+      --ink: #17241d;
+      --muted: #52655a;
+      --line: #d7e5dc;
+      --green: #1f8f5f;
+      --green-dark: #166b47;
+      --green-soft: #e4f6ec;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --blue: #0369a1;
+      --blue-soft: #e0f2fe;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --shadow: 0 6px 20px rgba(23, 36, 29, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Nunito", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, #daf3e4 0, transparent 28%),
+        radial-gradient(circle at 92% 10%, #fef3c7 0, transparent 24%),
+        var(--bg);
+      line-height: 1.58;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid #bfe7cf;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .home-link:hover { background: #d2efe0; }
+
+    .brand-title { font-weight: 800; font-size: 15px; }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .nav-pills a:hover {
+      color: var(--green-dark);
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eef9f2 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1.18;
+    }
+
+    .hero p {
+      margin: 0 0 16px;
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .journey-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: left;
+    }
+    .journey-step strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .journey-step span { font-size: 12.5px; color: var(--muted); }
+
+    section.card-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      scroll-margin-top: 76px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .sec-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-head h2 { margin: 0; font-size: clamp(19px, 3vw, 23px); line-height: 1.25; }
+    .sec-sub { margin: 0 0 16px; color: var(--muted); font-size: 14.5px; }
+
+    /* Formats Grid */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+    .format-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fcfefd;
+    }
+    .format-card h3 { margin: 0 0 4px; font-size: 15px; }
+    .format-card p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+    .format-ex {
+      font-size: 12px;
+      background: #f2f8f4;
+      border-radius: 8px;
+      padding: 6px 8px;
+      color: var(--ink);
+    }
+
+    /* Rule Sheet Builder */
+    .builder-box {
+      border: 2px solid #bfe3ca;
+      background: #f4fbf6;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .builder-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid #bfd3c6;
+      background: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .output-box {
+      background: #fff;
+      border: 1px solid #bfe3ca;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .output-pre {
+      margin: 0 0 10px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-primary {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-ghost {
+      background: #fff;
+      color: var(--green-dark);
+      border: 1px solid #b5d5c1;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover { background: var(--green-soft); }
+
+    /* Print & Paper Die */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .tips-list li + li { margin-top: 7px; }
+    .die-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fcfefd;
+      text-align: center;
+    }
+    .die-card iframe {
+      width: 100%;
+      max-width: 270px;
+      aspect-ratio: 9 / 16;
+      height: auto;
+      border: 0;
+      border-radius: 10px;
+      margin: 6px auto 10px;
+      display: block;
+    }
+
+    /* Playtest Checklist */
+    .check-progress {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 9px;
+    }
+    .check-item {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fcfefd;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .check-item input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; flex-shrink: 0; }
+    .check-item strong { display: block; font-size: 13.5px; }
+    .check-item span { font-size: 12.5px; color: var(--muted); }
+
+    /* Game Showcase Cards */
+    .group-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 6px 0 12px;
+    }
+    .label-student { background: var(--violet-soft); color: var(--violet); }
+    .label-sample { background: var(--blue-soft); color: var(--blue); }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .game-card {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: #fcfefd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .game-card.student-card {
+      border-color: #c4b5fd;
+      background: linear-gradient(180deg, #faf8ff 0%, #ffffff 100%);
+    }
+    .game-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+    .game-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+    .student-card .game-tag { background: var(--violet-soft); color: var(--violet); }
+    .game-card h3 { margin: 2px 0 4px; font-size: 16px; }
+    .creator { font-size: 12.5px; font-weight: 700; color: var(--violet); margin: 0 0 6px; }
+    .game-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .fix-note {
+      font-size: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 7px 9px;
+      color: #78350f;
+    }
+    .fix-note summary { font-weight: 800; cursor: pointer; }
+    .fix-note ul { margin: 6px 0 0; padding-left: 16px; }
+
+    /* Competition & Rubric Bars */
+    .div-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .div-card {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 15px;
+      background: #fcfefd;
+    }
+    .div-card h3 { margin: 0 0 4px; font-size: 15.5px; color: var(--green-dark); }
+    .div-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .rubric-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+    .rubric-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 48px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .bar-track {
+      height: 12px;
+      background: #e5eee8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .info-callout {
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border: 1px solid #bae6fd;
+      font-size: 13px;
+      color: #0c4a6e;
+    }
+
+    /* Prompts */
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 12px;
+    }
+    .prompt-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: #fcfefd;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prompt-card h3 { margin: 0; font-size: 15px; }
+    .mini-prompt {
+      background: #f3f7f4;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 780px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .rubric-row { grid-template-columns: 1fr 48px; }
+      .rubric-row .bar-track { grid-column: 1 / -1; order: 3; }
+    }
+    @media (max-width: 560px) {
+      section.card-section, .hero { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="home-link" href="index.html?file=home.md" target="_top">← Home</a>
+        <span class="brand-title">Offline Game Design · Student Guide</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="#formats">1. Formats</a>
+        <a href="#rule-builder">2. Rule Builder</a>
+        <a href="#print-die">3. Print &amp; Die</a>
+        <a href="#playtest">4. Playtest</a>
+        <a href="#games-gallery">5. Games Gallery</a>
+        <a href="#competition">6. Competition</a>
+        <a href="#ai-prompts">7. AI Prompts</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="badge">OFFLINE LEARNING GAMES · GRADES 5 – 10</span>
+      <h1>Design your own board or card game!</h1>
+      <p>
+        Turn any textbook chapter—<strong>Maths, Science, Social, English, Telugu, Hindi, or Coding</strong>—into a fun tabletop game you can play without screens. Start small, test it with friends, and make it even better!
+      </p>
+      <div class="journey-grid">
+        <div class="journey-step"><strong>1. Pick One Goal</strong><span>“After playing, students can…”</span></div>
+        <div class="journey-step"><strong>2. Choose a Format</strong><span>Board race, cards, sorting, or team play</span></div>
+        <div class="journey-step"><strong>3. Write Fair Rules</strong><span>Clear turns, ties, &amp; checked answers</span></div>
+        <div class="journey-step"><strong>4. Print on A4</strong><span>Ink-saving board + paper die + caps</span></div>
+        <div class="journey-step"><strong>5. Playtest &amp; Fix</strong><span>Watch friends play, fix confusing spots</span></div>
+      </div>
+    </section>
+
+    <!-- 1. GAME FORMATS -->
+    <section class="card-section" id="formats">
+      <div class="sec-head">
+        <span class="sec-num">1</span>
+        <h2>Pick a Fun Game Format</h2>
+      </div>
+      <p class="sec-sub">
+        <strong>Golden rule:</strong> Every turn should require thinking about the subject—don't let players win purely by dice luck!
+      </p>
+      <div class="formats-grid">
+        <div class="format-card">
+          <h3>🎲 Roll-and-Move Board</h3>
+          <p>Roll a die, move along numbered squares, and solve the square you land on.</p>
+          <div class="format-ex"><strong>Maths:</strong> Factorisation Race<br /><strong>Science:</strong> Cell organ challenge</div>
+        </div>
+        <div class="format-card">
+          <h3>❌⭕ Four in a Row</h3>
+          <p>Choose any open square and answer it correctly to claim the box.</p>
+          <div class="format-ex"><strong>Maths:</strong> Improper → mixed fraction<br /><strong>English:</strong> Synonyms / tenses</div>
+        </div>
+        <div class="format-card">
+          <h3>🃏 Matching Cards</h3>
+          <p>Find pairs or sets of cards that show the same idea in different ways.</p>
+          <div class="format-ex"><strong>Maths:</strong> Fraction + picture + decimal<br /><strong>Coding:</strong> HTML tag + what it does</div>
+        </div>
+        <div class="format-card">
+          <h3>🧠 Memory Pairs</h3>
+          <p>Flip 2 face-down cards and explain <em>why</em> they match to keep them.</p>
+          <div class="format-ex"><strong>Maths:</strong> Equation + answer<br /><strong>Social:</strong> State + capital / river</div>
+        </div>
+        <div class="format-card">
+          <h3>📦 Sorting Cards</h3>
+          <p>Group cards into categories and tell your group why each card belongs.</p>
+          <div class="format-ex"><strong>Maths:</strong> Prime vs. composite<br /><strong>Science:</strong> Conductors vs. insulators</div>
+        </div>
+        <div class="format-card">
+          <h3>🁢 Domino Chain</h3>
+          <p>Line up cards end-to-end wherever two sides match.</p>
+          <div class="format-ex"><strong>Maths:</strong> Equivalent ratios<br /><strong>Science:</strong> Food chain links</div>
+        </div>
+        <div class="format-card">
+          <h3>🤝 Cooperative Challenge</h3>
+          <p>Everyone plays as <strong>one team</strong> to beat a turn limit together.</p>
+          <div class="format-ex"><strong>Maths:</strong> Complete a fraction wall<br /><strong>Science:</strong> Balance ecosystems</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE RULE SHEET BUILDER -->
+    <section class="card-section" id="rule-builder">
+      <div class="sec-head">
+        <span class="sec-num">2</span>
+        <h2>Build Your Rule Sheet (Interactive!)</h2>
+      </div>
+      <p class="sec-sub">
+        Fill in the boxes below to create a neat Rule Sheet you can copy or print for your prototype. Stuck? Click <strong>Load Example Game</strong> to see a finished sample!
+      </p>
+
+      <div class="builder-box">
+        <div class="builder-bar">
+          <strong>📝 My Game Rule Sheet</strong>
+          <button type="button" class="btn-ghost" onclick="loadWorkedExample()">✨ Load Example Game (Prime Jump!)</button>
+        </div>
+
+        <div class="builder-grid">
+          <div class="field">
+            <label for="gName">Game Name</label>
+            <input type="text" id="gName" value="My Learning Game" oninput="updateRuleSheet()" />
+          </div>
+          <div class="field">
+            <label for="gCreator">Created By (Names &amp; Class)</label>
+            <input type="text" id="gCreator" value="Team Name · Class 8" oninput="updateRuleSheet()" />
+          </div>
+          <div class="field">
+            <label for="gTopic">Subject &amp; Topic</label>
+            <input type="text" id="gTopic" value="Maths · Factors &amp; Multiples" oninput="updateRuleSheet()" />
+          </div>
+          <div class="field">
+            <label for="gFormat">Format</label>
+            <select id="gFormat" onchange="updateRuleSheet()">
+              <option>Roll-and-move board</option>
+              <option>Four in a row</option>
+              <option>Matching cards</option>
+              <option>Memory pairs</option>
+              <option>Sorting cards</option>
+              <option>Domino chain</option>
+              <option>Cooperative challenge</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gPlayers">Players</label>
+            <select id="gPlayers" onchange="updateRuleSheet()">
+              <option>2 players</option>
+              <option selected>2–4 players</option>
+              <option>Small group (3–5)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gTime">Playing Time</label>
+            <select id="gTime" onchange="updateRuleSheet()">
+              <option>10 minutes</option>
+              <option selected>15–20 minutes</option>
+              <option>25–30 minutes</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="gGoal">Learning Goal (“After playing, learners can…”)</label>
+            <input type="text" id="gGoal" value="identify factors, multiples, and prime numbers quickly." oninput="updateRuleSheet()" />
+          </div>
+          <div class="field">
+            <label for="gCorrect">If answer is CORRECT</label>
+            <input type="text" id="gCorrect" value="Stay on the square and earn 2 points." oninput="updateRuleSheet()" />
+          </div>
+          <div class="field">
+            <label for="gWrong">If answer is WRONG</label>
+            <input type="text" id="gWrong" value="Move back 1 square (stop at START). Do not re-answer." oninput="updateRuleSheet()" />
+          </div>
+          <div class="field">
+            <label for="gWin">How the game ends / Tie rule</label>
+            <input type="text" id="gWin" value="First to reach or pass Finish (answer final question right) wins. Highest score breaks ties." oninput="updateRuleSheet()" />
+          </div>
+        </div>
+
+        <div class="output-box">
+          <pre class="output-pre" id="ruleOutput"></pre>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="copyText('ruleOutput', this)">📋 Copy Rule Sheet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PRINTABLE & PAPER DIE -->
+    <section class="card-section" id="print-die">
+      <div class="sec-head">
+        <span class="sec-num">3</span>
+        <h2>Make It Printable &amp; Low-Cost</h2>
+      </div>
+      <p class="sec-sub">A great school game is easy to copy, easy to read, and doesn't need expensive parts.</p>
+      <div class="split-grid">
+        <ul class="tips-list">
+          <li><strong>Design on A4 paper:</strong> Big clear text, thin borders, white background to save printer ink. Test-print 1 sheet first!</li>
+          <li><strong>Don't depend on colour alone:</strong> Add symbols like <strong>⭐ BONUS</strong>, stripes, or labels so black-and-white copies still work.</li>
+          <li><strong>Use classroom tokens:</strong> Bottle caps, pebbles, paper squares, or coins work great as player counters.</li>
+          <li><strong>Keep cards neat:</strong> Same card size, cutting lines around edges, and identical backs so no one can peek.</li>
+          <li><strong>Always add a separate Answer Key:</strong> Number every question/card so partners can verify answers without arguing.</li>
+          <li><strong>Check diagrams carefully:</strong> In fractions, every whole must be the exact same size with equal parts!</li>
+        </ul>
+        <div class="die-card">
+          <strong>🎲 Need a Die? Make a Paper One!</strong>
+          <iframe src="https://www.youtube.com/embed/q3F6aSifAKs" title="Paper dice creation video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <a class="btn-ghost" href="https://youtube.com/shorts/q3F6aSifAKs" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PLAYTEST CHECKLIST -->
+    <section class="card-section" id="playtest">
+      <div class="sec-head">
+        <span class="sec-num">4</span>
+        <h2>Playtest Before You Submit!</h2>
+      </div>
+      <p class="sec-sub">
+        Ask 2 friends to play using <em>only</em> your written rules. Don't explain out loud—watch where they get confused, then fix one thing at a time!
+      </p>
+      <span class="check-progress" id="checkProgress">0 of 7 checks complete</span>
+      <div class="checklist-grid" id="playtestGrid">
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>1. Math &amp; facts are 100% right</strong><span>Every question, answer, unit, and drawing is checked.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>2. Clear turns</strong><span>Players know when to roll, answer, check, and move.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>3. Edge cases covered</strong><span>Rules handle ties, square 1 back-moves, overshoots, and empty decks.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>4. Everyone stays in</strong><span>No early elimination; partners check and explain answers.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>5. Fits one class period</strong><span>Finishes in 10–30 minutes (or has a turn limit).</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>6. Easy to read &amp; play</strong><span>Clear text, comfortable pieces, works in black &amp; white.</span></div></label>
+        <label class="check-item"><input type="checkbox" onchange="updatePlaytest()" /><div><strong>7. Real learning happens</strong><span>Players explain <em>why</em> an answer works instead of just guessing.</span></div></label>
+      </div>
+    </section>
+
+    <!-- 5. GAMES GALLERY (3 STUDENT-MADE + 4 TEACHER PDFs) -->
+    <section class="card-section" id="games-gallery">
+      <div class="sec-head">
+        <span class="sec-num">5</span>
+        <h2>Games Gallery: Student Creations &amp; Sample PDFs</h2>
+      </div>
+      <p class="sec-sub">
+        Explore real games built by our school's <strong>Class 8 Astra</strong> students (cleaned up with verified Answer Keys &amp; printable A4 boards), plus 4 sample fraction/arithmetic PDFs.
+      </p>
+
+      <span class="group-label label-student">🌟 Made by Our Students · Class 8 Astra (Fixed &amp; Printable HTML!)</span>
+      <div class="games-grid">
+        <article class="game-card student-card">
+          <div>
+            <span class="game-tag">Class 8 · Maths · Dice Race</span>
+            <h3>🎲 Factorisation Race</h3>
+            <p class="creator">By Akshith &amp; Poojan Prince · 8th Astra</p>
+            <p>24-square board covering common factors, <code>x² − a²</code>, and quadratic factorisation, with ⭐ BONUS squares and a 30-second timer!</p>
+          </div>
+          <details class="fix-note">
+            <summary>See mistakes caught &amp; fixed</summary>
+            <ul>
+              <li>Added a full verified 24-question Answer Key (including complete factorisation <code>3(a−2)(a+2)</code> on Q23).</li>
+              <li>Clarified “one die”, square-1 back-move rule, Q24 miss rule, and added an optional 8-turn highest-score mode so points matter.</li>
+            </ul>
+          </details>
+          <a class="btn-primary" style="text-align:center; text-decoration:none;" href="samples/offline-games/factorisation-race-class8.html" target="_blank" rel="noopener noreferrer">Open Printable Board + Key ↗</a>
+        </article>
+
+        <article class="game-card student-card">
+          <div>
+            <span class="game-tag">Class 8 · Maths · Dice Race</span>
+            <h3>🎲 Root Quest</h3>
+            <p class="creator">By Akshith &amp; Poojan Prince · 8th Astra</p>
+            <p>Conquer square roots, cube roots, decimal &amp; fraction roots, and smallest multiply/divide challenges across 24 squares.</p>
+          </div>
+          <details class="fix-note">
+            <summary>See mistakes caught &amp; fixed</summary>
+            <ul>
+              <li><strong>Fixed Q13 bug:</strong> <code>729</code> is <em>both</em> a perfect square (<code>27²</code>) and a perfect cube (<code>9³</code>) — changed wording from “or” to “square, cube, or both?”.</li>
+              <li>Noted Q19 (<code>∛1728</code>) &amp; Q21 (<code>12³</code>) overlap, added full Answer Key, and clarified Rules 6 &amp; 8.</li>
+            </ul>
+          </details>
+          <a class="btn-primary" style="text-align:center; text-decoration:none;" href="samples/offline-games/root-quest-class8.html" target="_blank" rel="noopener noreferrer">Open Printable Board + Key ↗</a>
+        </article>
+
+        <article class="game-card student-card">
+          <div>
+            <span class="game-tag">Class 8 · Maths · Geometry</span>
+            <h3>🎲 Visualising 3D in 2D</h3>
+            <p class="creator">By Ranaveer &amp; Gnanakarna · 8th Astra</p>
+            <p>20 challenges on faces, edges, vertices, top/front/side views, nets, and real-life 3D objects—with SVG drawing aids in the key!</p>
+          </div>
+          <details class="fix-note">
+            <summary>See mistakes caught &amp; fixed</summary>
+            <ul>
+              <li><strong>Added a playable 1–20 board track</strong> (original PDF only had a question list with blank lines).</li>
+              <li>Fixed Q13 (both <em>sphere</em> and <em>cylinder</em> have 0 vertices), added upright-shape notes for Q6/Q11/Q17, and added Q16/Q17 SVG answer diagrams.</li>
+            </ul>
+          </details>
+          <a class="btn-primary" style="text-align:center; text-decoration:none;" href="samples/offline-games/visualising-3d-in-2d-class8.html" target="_blank" rel="noopener noreferrer">Open Printable Board + Key ↗</a>
+        </article>
+      </div>
+
+      <span class="group-label label-sample">📄 Downloadable Sample PDFs (Check &amp; Agree on Edge Rules First)</span>
+      <div class="games-grid">
+        <article class="game-card">
+          <img src="samples/offline-games/equivalent-fraction-games.png" alt="Equivalent Fraction Games preview" loading="lazy" />
+          <div>
+            <span class="game-tag">Fractions</span>
+            <h3>1. Equivalent Fraction Games</h3>
+            <p>Two boards: <em>Equivalent Fraction Superheroes</em> (perimeter track + tokens) and <em>Fraction Splash!</em> with fraction walls.</p>
+          </div>
+          <a class="btn-ghost" href="samples/offline-games/equivalent-fraction-games.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
+        </article>
+
+        <article class="game-card">
+          <img src="samples/offline-games/super-maths-ink-saving.png" alt="Super Maths ink-saving board preview" loading="lazy" />
+          <div>
+            <span class="game-tag">Arithmetic · 1–100</span>
+            <h3>2. Super Maths: Ink-Saving Boards</h3>
+            <p>Junior and Senior 1–100 boards—apply the landing square's operation (Senior adds powers, roots, LCM, GCD &amp; averages).</p>
+          </div>
+          <a class="btn-ghost" href="samples/offline-games/super-maths-ink-saving.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
+        </article>
+
+        <article class="game-card">
+          <img src="samples/offline-games/improper-to-mixed-fraction-games.png" alt="Improper to mixed fractions game preview" loading="lazy" />
+          <div>
+            <span class="game-tag">Fractions · Strategy</span>
+            <h3>3. Improper to Mixed Fractions</h3>
+            <p>Includes <em>Four in a Row</em> and <em>Roll and Convert</em> with worked examples so partners can check conversions.</p>
+          </div>
+          <a class="btn-ghost" href="samples/offline-games/improper-to-mixed-fraction-games.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
+        </article>
+
+        <article class="game-card">
+          <img src="samples/offline-games/comparing-fractions-a4.png" alt="Comparing fractions A4 board preview" loading="lazy" />
+          <div>
+            <span class="game-tag">Fractions · 2–4 Players</span>
+            <h3>4. Comparing Fractions (A4)</h3>
+            <p>Compare landing fractions with <strong>1/2</strong> using fraction strips for checking. Reach or pass Finish to win!</p>
+          </div>
+          <a class="btn-ghost" href="samples/offline-games/comparing-fractions-a4.pdf" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. COMPETITION -->
+    <section class="card-section" id="competition">
+      <div class="sec-head">
+        <span class="sec-num">6</span>
+        <h2>Educational Board Game Competition</h2>
+      </div>
+      <p class="sec-sub">Any textbook subject works—Maths, Science, History, Geography, English, Telugu, Hindi, Computer Science, or Coding!</p>
+
+      <div class="div-grid">
+        <div class="div-card">
+          <h3>🌱 Junior Division · Grades 5–7</h3>
+          <p>Solo entries OR teams of 2–4 students (judged separately).</p>
+        </div>
+        <div class="div-card">
+          <h3>🚀 Senior Division · Grades 8–10</h3>
+          <p>Solo entries OR teams of 2–4 students (judged separately).</p>
+        </div>
+        <div class="div-card">
+          <h3>🏆 Awards &amp; Recognition</h3>
+          <p>Creator names printed on winning games, school exhibition, assembly certificates, chance to share in other schools, plus a student-voted <strong>People's Choice Award</strong>!</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 14px 0 8px; font-size: 16px;">How Judges Score (Total = 100%)</h3>
+      <div class="rubric-list">
+        <div class="rubric-row">
+          <strong>Learning Value</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:30%; background:#1f8f5f;"></div></div>
+          <strong>30%</strong>
+        </div>
+        <div class="rubric-row">
+          <strong>Gameplay &amp; Engagement</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:25%; background:#0369a1;"></div></div>
+          <strong>25%</strong>
+        </div>
+        <div class="rubric-row">
+          <strong>Creativity &amp; Originality</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:20%; background:#6d28d9;"></div></div>
+          <strong>20%</strong>
+        </div>
+        <div class="rubric-row">
+          <strong>Design &amp; Presentation</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:15%; background:#d97706;"></div></div>
+          <strong>15%</strong>
+        </div>
+        <div class="rubric-row">
+          <strong>Feasibility &amp; Teamwork</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:10%; background:#be123c;"></div></div>
+          <strong>10%</strong>
+        </div>
+      </div>
+
+      <div class="info-callout">
+        <strong>🤖 Using AI for your game?</strong> You may use ChatGPT, Gemini, or Claude to brainstorm ideas or draft questions—but you <strong>must</strong> playtest your game, check every single answer yourself, and tell the judges if AI helped! Every entry includes a short pitch or playtest showing how it works.
+      </div>
+    </section>
+
+    <!-- 7. AI PROMPTS -->
+    <section class="card-section" id="ai-prompts">
+      <div class="sec-head">
+        <span class="sec-num">7</span>
+        <h2>AI Prompts to Help You Design</h2>
+      </div>
+      <p class="sec-sub">
+        Copy one of these prompts into ChatGPT, Gemini, or Claude—replace the words in <code>[brackets]</code>!
+        New to AI prompts? Check the <a href="index.html?file=prompt-engineering-for-students.html" target="_top" style="color:var(--green-dark); font-weight:700;">Student Prompt Guide</a>.
+      </p>
+
+      <div class="prompts-grid">
+        <div class="prompt-card">
+          <h3>🎲 Board Game Generator</h3>
+          <div class="mini-prompt" id="gp1">Design an offline board game for Class [class] on [topic]. Learning goal: [goal]. Use A4 black-and-white printing, [players] players, and [minutes] minutes. Give materials, setup, turn rules, answer checking, end condition, and edge-case rules. Provide a separate checked answer key.</div>
+          <button type="button" class="btn-ghost" onclick="copyText('gp1', this)">📋 Copy Prompt</button>
+        </div>
+        <div class="prompt-card">
+          <h3>🃏 Card Game Generator</h3>
+          <div class="mini-prompt" id="gp2">Create a printable [matching / sorting / domino] card game for Class [class] on [topic]. Provide [number] numbered cards, consistent matching rules, simple instructions, and a separate teacher key. Flag any multiple valid matches and explain how the rules handle them.</div>
+          <button type="button" class="btn-ghost" onclick="copyText('gp2', this)">📋 Copy Prompt</button>
+        </div>
+        <div class="prompt-card">
+          <h3>🔍 Game Mistake Checker</h3>
+          <div class="mini-prompt" id="gp3">Review this classroom game for math/fact accuracy, confusing rules, fairness, and printing usability. Test 1 normal turn and 3 edge cases (tie, wrong on square 1, overshoot finish). List corrections before rewriting: [paste game].</div>
+          <button type="button" class="btn-ghost" onclick="copyText('gp3', this)">📋 Copy Prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Need the full teacher handbook version? <a href="index.html?file=offline-educational-game-design.md" target="_top" style="color:var(--green-dark); font-weight:700;">Open offline-educational-game-design.md</a>
+    </p>
+  </main>
+
+  <script>
+    function updateRuleSheet() {
+      const name = document.getElementById("gName").value.trim() || "My Learning Game";
+      const creator = document.getElementById("gCreator").value.trim() || "[Names & Class]";
+      const topic = document.getElementById("gTopic").value.trim() || "[Subject & Topic]";
+      const format = document.getElementById("gFormat").value;
+      const players = document.getElementById("gPlayers").value;
+      const time = document.getElementById("gTime").value;
+      const goal = document.getElementById("gGoal").value.trim() || "[what learners can do]";
+      const correct = document.getElementById("gCorrect").value.trim() || "[correct rule]";
+      const wrong = document.getElementById("gWrong").value.trim() || "[wrong rule]";
+      const win = document.getElementById("gWin").value.trim() || "[winning & tie rule]";
+
+      const text =
+`GAME NAME: ${name}
+CREATED BY: ${creator}
+SUBJECT & TOPIC: ${topic}
+FORMAT: ${format}
+PLAYERS: ${players} | TIME: ${time}
+LEARNING GOAL: After playing, learners can ${goal}
+
+MATERIALS: A4 board/cards, 1 die (or spinner), 1 token per player, separate Answer Key.
+SETUP: Place all tokens at START. Keep the Answer Key face down with the checker.
+ON YOUR TURN: Roll the die, move forward, and answer within 30 seconds. Partner checks the Answer Key.
+IF CORRECT: ${correct}
+IF WRONG: ${wrong}
+HOW IT ENDS / TIES: ${win}`;
+
+      document.getElementById("ruleOutput").textContent = text;
+    }
+
+    function loadWorkedExample() {
+      document.getElementById("gName").value = "Prime Jump!";
+      document.getElementById("gCreator").value = "Sample Team · Class 6";
+      document.getElementById("gTopic").value = "Maths · Prime & Composite Numbers";
+      document.getElementById("gFormat").value = "Roll-and-move board";
+      document.getElementById("gPlayers").value = "2–4 players";
+      document.getElementById("gTime").value = "15–20 minutes";
+      document.getElementById("gGoal").value = "tell prime, composite, and neither (1) apart quickly.";
+      document.getElementById("gCorrect").value = "Stay on the square; if it is PRIME, earn 1 bonus star point.";
+      document.getElementById("gWrong").value = "Move back 1 square (stop at START) and listen to your partner explain why.";
+      document.getElementById("gWin").value = "First to reach/pass square 30 wins (must answer Q30 right). Tiebreaker: most bonus stars.";
+      updateRuleSheet();
+    }
+
+    function updatePlaytest() {
+      const boxes = document.querySelectorAll('#playtestGrid input[type="checkbox"]');
+      const done = [...boxes].filter((b) => b.checked).length;
+      document.getElementById("checkProgress").textContent = `${done} of ${boxes.length} checks complete`;
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      const done = () => {
+        const orig = btn.textContent;
+        btn.textContent = "✓ Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    updateRuleSheet();
+  </script>
+</body>
+</html>
