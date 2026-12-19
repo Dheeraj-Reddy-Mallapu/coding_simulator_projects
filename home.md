@@ -38,6 +38,7 @@ Every student gets a school email ID. Use it to log in to the learning websites 
 | **[Class 6 Python Turtle: Draw with Code](?file=python-turtle-class6.md)** | Draw shapes, explore loops, and create colourful patterns using Python Studio |
 | **[Class 6 Math: Factors & Multiples](https://edulabs.technikh.com/activities/6/mathematics/factors-and-multiples/sliding-grid-kit/index.html)** | Explore multiples, common multiples, LCM, factors, common factors, HCF, prime and composite numbers, co-prime numbers, and prime factorisation |
 | **[Quiz](https://levelup.technikh.com/)** | Practice and test your knowledge with interactive quizzes |
+| **[BrightSteps](https://brightsteps.technikh.com/)** | Step-by-step learning and interactive quizzes |
 | **[Tinkercad Circuits](https://www.tinkercad.com/learn/circuits/collection/arduino)** | Learn Arduino & electronics |
 | **[Tinkercad Join Class](https://www.tinkercad.com/joinclass/YVJXNTZTZ)** | Join your classroom *(roll1, roll2)* |
 | **[MakeCode Arcade](https://arcade.makecode.com/tutorials/chase-the-pizza)** | Build the *Chase the Pizza* game |
