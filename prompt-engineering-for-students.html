@@ -183,6 +183,70 @@
       color: var(--muted);
     }
 
+    .ai-tools-box {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid #bfe3ca;
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .ai-tools-head {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ai-tools-note {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .ai-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .ai-site-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #f9fcfa;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+      transition: 0.15s ease;
+    }
+
+    .ai-site-card:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+      transform: translateY(-1px);
+    }
+
+    .ai-site-card strong {
+      font-size: 14.5px;
+      color: var(--green-dark);
+    }
+
+    .ai-site-card span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .ai-site-cta {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
     /* Section Headings */
     section.card-section {
       background: var(--surface);
@@ -730,7 +794,7 @@
       <span class="badge">FOR CLASSES 5 – 10 · EVERYDAY SCHOOL LEARNING</span>
       <h1>Turn ChatGPT &amp; AI into your smartest study buddy.</h1>
       <p>
-        AI tools like <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, and <strong>Microsoft Copilot</strong> can explain tough chapters, quiz you before tests, and help you build cool HTML/Python projects. The secret is learning <strong>how to ask</strong>!
+        AI tools like <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, and <strong>Claude</strong> can explain tough chapters, quiz you before tests, and help you build cool HTML/Python projects. The secret is learning <strong>how to ask</strong>!
       </p>
 
       <div class="analogy-strip">
@@ -745,6 +809,36 @@
         <div class="analogy-card">
           <strong>🧠 Your Job as a Student</strong>
           <span>Don't just copy answers—ask AI to explain, give hints, and check your thinking.</span>
+        </div>
+      </div>
+
+      <div class="ai-tools-box">
+        <p class="ai-tools-head">🌐 Pick Any AI Website (They All Work with These Prompts!)</p>
+        <p class="ai-tools-note">
+          <strong>ChatGPT</strong>, <strong>Gemini</strong>, and <strong>Claude</strong> are all AI chat assistants built by different teams. They work in almost the same way—just copy a prompt from this page, paste it into <strong>any one</strong> of them, and start learning!
+        </p>
+        <div class="ai-tools-grid">
+          <a class="ai-site-card" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>ChatGPT</strong><br />
+              <span>Made by OpenAI. Great for step-by-step maths help, practice quizzes, and coding questions.</span>
+            </div>
+            <span class="ai-site-cta">Open ChatGPT ↗</span>
+          </a>
+          <a class="ai-site-card" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>Google Gemini</strong><br />
+              <span>Made by Google. Handy with a Google account for everyday school doubts, examples, and science topics.</span>
+            </div>
+            <span class="ai-site-cta">Open Gemini ↗</span>
+          </a>
+          <a class="ai-site-card" href="https://claude.ai" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>Claude</strong><br />
+              <span>Made by Anthropic. Very clear at explaining textbook concepts, writing, and clean HTML/Python pages.</span>
+            </div>
+            <span class="ai-site-cta">Open Claude ↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -870,7 +964,7 @@
             <button type="button" class="btn-primary" id="builderCopyBtn" onclick="copyText('builderOutput', this)">📋 Copy This Prompt</button>
             <a class="btn-link" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">Open ChatGPT ↗</a>
             <a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">Open Gemini ↗</a>
-            <a class="btn-link" href="https://copilot.microsoft.com" target="_blank" rel="noopener noreferrer">Open Copilot ↗</a>
+            <a class="btn-link" href="https://claude.ai" target="_blank" rel="noopener noreferrer">Open Claude ↗</a>
           </div>
         </div>
       </div>

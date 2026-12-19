@@ -66,9 +66,12 @@ Build circuits and explore electricity with hands-on experiments.
 
 ## 🤖 AI Chat (Ask Questions Anytime)
 
-- **[ChatGPT](https://chatgpt.com)** — Ask coding, math, or science questions
-- **[Microsoft Copilot](https://copilot.microsoft.com)** — Get simple explanations & examples
-- **[Google Gemini](https://gemini.google.com)** — Explore ideas & fix code errors
+These are AI chat assistants—**you can use any one of them** to ask questions, practice quizzes, and learn step by step!
+
+- **[ChatGPT](https://chatgpt.com)** — Ask coding, math, or science questions (by OpenAI)
+- **[Google Gemini](https://gemini.google.com)** — Explore ideas, examples & fix code errors (by Google)
+- **[Claude](https://claude.ai)** — Clear step-by-step explanations, reading & coding help (by Anthropic)
+- **[Microsoft Copilot](https://copilot.microsoft.com)** — Get simple explanations & examples (by Microsoft)
 
 ---
 
