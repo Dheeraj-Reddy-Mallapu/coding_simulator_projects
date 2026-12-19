@@ -79,6 +79,14 @@ Card ID | Front text or image | Matching rule or category | Teacher answer | Dif
 - Keep a separate answer key for checking. Optional fraction strips or number lines can support learners who need them.
 - For fraction diagrams, use equal-sized wholes and equal subdivisions within each whole. Check that labels match the drawing.
 
+## Make a Paper Die
+
+Use this video to create a paper die for your offline board games.
+
+<iframe width="360" height="640" style="display: block; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; height: auto; border: 0;" src="https://www.youtube.com/embed/q3F6aSifAKs" title="Paper dice creation video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+[Watch the paper dice video on YouTube](https://youtube.com/shorts/q3F6aSifAKs)
+
 ## Playtest Before Classroom Use
 
 Ask a small group to play from the written rules. Watch where they hesitate; let the rules reveal what needs clarification.
